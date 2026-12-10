@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>[문제 분류#3] [시설 운영] 센서를 활용한 사무실 사용 여부 분류</title>
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
-  <link rel="stylesheet" href="../assets/set04-quiz.css?v=7">
+  <link rel="stylesheet" href="../assets/set04-quiz.css?v=8">
 </head>
 <body>
   <main class="app">
@@ -34,7 +34,7 @@
   <script id="quiz-data" type="application/json">{
   "title": "[문제 분류#3] [시설 운영] 센서를 활용한 사무실 사용 여부 분류",
   "overview": "주제  [시설 운영] 센서를 활용한 사무실 사용 여부 분류\n배경  시설관리팀은 근무시간이 끝난 뒤에도 사무실이 사용 중이면 환기 설비를 계속 가동합니다. 정해진 시간에 일괄 종료하면 남아 있는 직원이 불편하고, 비어 있는 사무실까지 계속 가동하면 에너지가 낭비됩니다. 시설관리팀은 사무실의 센서 기록을 분석해 현재 사용 중인지 파악하고, 환기를 유지할지 판단하는 데 활용하려고 합니다.\n과제명  사무실의 기온, 습도, 조도, 이산화탄소 농도와 공기 중 수증기 비율을 바탕으로 관측 시점에 사무실이 사용 중인지 예측하는 AI 모델을 만드시오.",
-  "practice": "실습 CSV를 AIDU에서 가져오시오. 한 행은 같은 사무실의 한 시점 관측입니다. 사용 여부는 사람이 없는 Empty와 사람이 있는 Used로 구분합니다.\n1~9번은 처음 가져온 데이터로 풀고, 5~9번의 시각화 범위는 8,143행으로 설정하시오.\n11~15번은 10번에서 가공해 저장한 데이터로 푸시오.",
+  "practice": "별도의 조건이 없으면 전체 행을 사용하세요.",
   "columns": [
     [
       "hour",
@@ -113,7 +113,7 @@
       "number": 2
     },
     {
-      "text": "데이터 탐색에서 occupied가 Used인 관측의 개수를 쓰시오.",
+      "text": "occupied가 Used인 관측의 개수를 쓰시오.",
       "choices": [],
       "manual": false,
       "numericAnswer": 1729,
@@ -139,7 +139,7 @@
       "number": 4
     },
     {
-      "text": "상관관계 히트맵을 그리시오. 아래 수치형 컬럼 중 co2_ppm와 피어슨 양의 상관관계가 가장 큰 것을 고르시오.",
+      "text": "아래 보기 중 co2_ppm과 피어슨 양의 상관관계가 가장 큰 변수를 고르시오.",
       "choices": [
         "temperature_c",
         "humidity_pct",
@@ -160,7 +160,7 @@
       "number": 5
     },
     {
-      "text": "사무실 사용 여부별 co2_ppm의 박스차트를 그리시오. Used 그룹의 이산화탄소 농도 중앙값을 소수점 첫째 자리까지 쓰시오.",
+      "text": "사무실 사용 여부별 이산화탄소 농도를 시각화하고, Used 그룹의 중앙값을 소수점 첫째 자리까지 쓰시오.",
       "choices": [],
       "manual": false,
       "numericAnswer": 944.0,
@@ -173,7 +173,7 @@
       "number": 6
     },
     {
-      "text": "occupied별 light_lux의 박스차트를 그리시오. 조도 중앙값의 비교 결과를 고르시오.",
+      "text": "사무실 사용 여부별 조도를 시각화하고, 중앙값의 비교 결과를 고르시오.",
       "choices": [
         "Empty가 더 높다",
         "Used가 더 높다",
@@ -194,7 +194,7 @@
       "number": 7
     },
     {
-      "text": "X 컬럼을 hour, Hue 컬럼을 occupied로 설정하여 분포차트를 그리시오. 아래 시각 중 Used 관측이 가장 많은 시각을 고르시오.\n\n시각이 막대 하나에 묶이면 각 시각의 빈도를 확인합니다.",
+      "text": "시간대별 사무실 사용 현황을 시각화하고, 아래 보기 중 Used 관측이 가장 많은 시각을 고르시오.",
       "choices": [
         "9시",
         "11시",
@@ -215,7 +215,7 @@
       "number": 8
     },
     {
-      "text": "co2_ppm과 temperature_c의 산점도를 그리시오. co2_ppm이 1,000 이상인 관측 중 가장 높은 온도를 소수점 첫째 자리까지 쓰시오.",
+      "text": "이산화탄소 농도가 1,000 ppm 이상인 관측 중 가장 높은 기온을 소수점 첫째 자리까지 쓰시오.",
       "choices": [],
       "manual": false,
       "numericAnswer": 22.9,
@@ -228,7 +228,7 @@
       "number": 9
     },
     {
-      "text": "co2_ppm에 Min-Max Scaler를 적용해 0~1 범위로 변환하시오. 가공 데이터를 저장한 뒤 co2_ppm_MS의 중앙값을 소수점 둘째 자리까지 쓰시오.\n\nScale 조정에서 [보기]와 [적용]을 누른 다음 [가공데이터 저장]을 선택합니다.",
+      "text": "co2_ppm을 Min-Max Scaler로 0~1 범위로 변환하고 가공 데이터를 저장하시오. 변환된 컬럼의 중앙값을 소수점 둘째 자리까지 쓰시오.",
       "choices": [],
       "manual": false,
       "numericAnswer": 0.03,
@@ -241,7 +241,7 @@
       "number": 10
     },
     {
-      "text": "세 머신러닝 모델을 같은 조건으로 학습하시오. 평균 Accuracy가 가장 높은 모델명과 평균값을 소수점 넷째 자리까지 쓰시오.\n\nLogistic Regression, Decision Tree, Random Forest를 비교합니다. 학습 데이터 비율은 70%, 교차 검증은 stratifiedkfold 10로 설정합니다. 모델별 파라미터는 기본값으로 유지합니다.",
+      "text": "세 머신러닝 모델을 학습하고, 평균 Accuracy가 가장 높은 모델의 이름과 평균값을 소수점 넷째 자리까지 쓰시오.\n\n모델: Logistic Regression, Decision Tree, Random Forest\n학습 데이터 비율: 70% · 교차 검증: stratifiedkfold 10\n그 외 설정은 기본값을 사용하시오.",
       "choices": [],
       "manual": true,
       "answer": "",
@@ -249,25 +249,21 @@
       "table": [
         [
           "작업 데이터",
-          "10번에서 저장한 가공 데이터"
+          "10번에서 가공해 저장한 데이터"
         ],
         [
           "Output",
-          "occupied · 범주형 분류"
-        ],
-        [
-          "제외 컬럼",
-          "hour, co2_ppm"
+          "과제의 종속변수"
         ],
         [
           "Input",
-          "temperature_c, humidity_pct, light_lux, co2_ppm_MS, humidity_ratio"
+          "10번에서 변환한 컬럼의 원본과 관측 시각(hour)을 제외한 모든 독립변수"
         ]
       ],
       "number": 11
     },
     {
-      "text": "딥러닝 기준 모델을 아래 설정으로 학습하시오. 테스트 Accuracy를 소수점 넷째 자리까지 쓰고 모델을 저장하시오.\n\n디코더 classifier, 활성함수 softmax, FC 활성함수 relu. FC 레이어 수 1, 크기 128, 드롭아웃 0, Epochs 20, Batch Size 64. 그 외 설정은 기본값으로 둡니다. 저장할 모델 이름은 office_occupancy_07_dl입니다.",
+      "text": "딥러닝 모델을 학습해 테스트 Accuracy를 소수점 넷째 자리까지 쓰고, 모델을 저장하시오.\n\n출력 활성함수: softmax · FC 활성함수: relu\nFC 레이어 수: 1 · 크기: 128 · 드롭아웃: 0\nEpochs: 20 · Batch Size: 64\n그 외 설정은 기본값을 사용하시오.",
       "choices": [],
       "manual": true,
       "answer": "",
@@ -275,25 +271,21 @@
       "table": [
         [
           "작업 데이터",
-          "10번에서 저장한 가공 데이터"
+          "10번에서 가공해 저장한 데이터"
         ],
         [
           "Output",
-          "occupied · 범주형 분류"
-        ],
-        [
-          "제외 컬럼",
-          "hour, co2_ppm"
+          "과제의 종속변수"
         ],
         [
           "Input",
-          "temperature_c, humidity_pct, light_lux, co2_ppm_MS, humidity_ratio"
+          "10번에서 변환한 컬럼의 원본과 관측 시각(hour)을 제외한 모든 독립변수"
         ]
       ],
       "number": 12
     },
     {
-      "text": "AI 모델 활용에서 12번 모델의 변수 영향도를 분석하시오. 출력 변수는 occupied_Used, 입력 변수는 전체로 지정하시오. 가장 높은 영향을 준 변수 3개를 순서대로 쓰시오.",
+      "text": "12번에서 저장한 모델에서 사무실 사용 중(Used) 예측에 영향이 큰 변수 3개를 순서대로 쓰시오.",
       "choices": [],
       "manual": true,
       "answer": "",
@@ -301,7 +293,7 @@
       "number": 13
     },
     {
-      "text": "12번 모델을 시뮬레이션하시오. 다음 값을 입력하고 화면에 표시된 두 범주의 예측 결과 중 모델이 선택한 범주를 쓰시오.",
+      "text": "12번에서 저장한 모델과 아래 입력값을 사용해 사무실 사용 여부를 예측하고, 예측 범주를 쓰시오.",
       "choices": [],
       "manual": true,
       "answer": "",
@@ -331,7 +323,7 @@
       "number": 14
     },
     {
-      "text": "12번 모델의 Output 설정에서 드롭아웃만 0.2로 바꾸어 다시 학습하시오. 테스트 Accuracy를 소수점 넷째 자리까지 쓰고, 12번과 비교해 상승·하락·동일 중 하나로 판단하시오.\n\n작업 데이터와 Input·Output 컬럼, 나머지 학습 설정은 12번과 같습니다.",
+      "text": "12번 모델의 드롭아웃만 0.2로 변경해 다시 학습하시오. 테스트 Accuracy를 소수점 넷째 자리까지 쓰고, 12번과 비교해 상승·하락·동일 중 하나를 쓰시오.",
       "choices": [],
       "manual": true,
       "answer": "",
@@ -341,8 +333,7 @@
   ],
   "aiduVerified": false,
   "csv": "../resources/classification/set_07/office_occupancy_basic_07.csv"
-}
-  </script>
-  <script src="../assets/set04-quiz.js?v=8" defer></script>
+}</script>
+  <script src="../assets/set04-quiz.js?v=9" defer></script>
 </body>
 </html>

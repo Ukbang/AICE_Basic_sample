@@ -60,14 +60,14 @@
     function renderOverview() {
       positionLabel.textContent = "개요";
       stateMeta.textContent = "개요";
-      const practice = data.practice ? `\n\n<strong>실습 안내</strong>\n${escapeHtml(data.practice)}` : "";
       page.innerHTML = `
         <h2>${escapeHtml(data.title)}</h2>
-        <div class="overview">${escapeHtml(data.overview)}${practice}</div>
+        <div class="overview">${escapeHtml(data.overview)}</div>
         <section class="column-guide" aria-labelledby="column-guide-title">
           <h3 id="column-guide-title">데이터 컬럼 설명</h3>
           ${tableMarkup(data.columns, ["컬럼명", "설명"])}
         </section>
+        ${data.practice ? `<p class="practice-note">${escapeHtml(data.practice)}</p>` : ""}
         <div class="actions overview-actions">
           <a class="download-button" href="${escapeHtml(data.csv)}" download>실습 CSV 받기</a>
           <button class="primary" type="button" id="startButton">문항 1 시작</button>

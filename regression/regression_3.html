@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>[문제 회귀#3] [에너지] 발전소 시간별 순발전 출력 예측</title>
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
-  <link rel="stylesheet" href="../assets/set04-quiz.css?v=7">
+  <link rel="stylesheet" href="../assets/set04-quiz.css?v=8">
 </head>
 <body>
   <main class="app">
@@ -34,7 +34,7 @@
   <script id="quiz-data" type="application/json">{
   "title": "[문제 회귀#3] [에너지] 발전소 시간별 순발전 출력 예측",
   "overview": "주제  [에너지] 발전소 시간별 순발전 출력 예측\n배경  복합화력발전소 운영팀은 설비를 최대 부하로 운전하는 시간에도 외부 기온이나 설비 상태에 따라 실제 발전 출력이 달라지는 것을 확인했습니다. 시간대별 예상 출력이 빗나가면 발전 계획을 수정해야 할 수 있습니다. 운영팀은 과거 운전 기록을 활용해 비슷한 운전 조건에서 예상되는 출력을 미리 추정하고 발전 계획에 반영하려고 합니다.\n과제명  최대 부하 운전 중인 발전소의 외부 기온, 배기 진공도, 대기압, 상대습도를 이용해 해당 시간의 순발전 출력을 MW 단위로 예측하는 AI 모델을 만드시오.",
-  "practice": "실습 CSV를 AIDU에서 가져오시오. 한 행은 최대 부하 운전 중 한 시간의 관측입니다. 출력은 해당 시간에 측정한 평균 순발전 출력입니다.\n1~9번은 처음 가져온 데이터로 풀고, 5~9번의 시각화 범위는 9,568행으로 설정하시오.\n11~15번은 10번에서 가공해 저장한 데이터로 푸시오.",
+  "practice": "별도의 조건이 없으면 전체 행을 사용하세요.",
   "columns": [
     [
       "temperature_c",
@@ -105,7 +105,7 @@
       "number": 2
     },
     {
-      "text": "output_mw의 기술통계량에서 최댓값을 찾아 소수점 첫째 자리까지 쓰시오.",
+      "text": "output_mw의 최댓값을 소수점 첫째 자리까지 쓰시오.",
       "choices": [],
       "manual": false,
       "numericAnswer": 495.8,
@@ -118,7 +118,7 @@
       "number": 3
     },
     {
-      "text": "humidity_pct의 기술통계량에서 중앙값을 찾아 소수점 둘째 자리까지 쓰시오.",
+      "text": "humidity_pct의 중앙값을 소수점 둘째 자리까지 쓰시오.",
       "choices": [],
       "manual": false,
       "numericAnswer": 74.98,
@@ -131,7 +131,7 @@
       "number": 4
     },
     {
-      "text": "상관관계 히트맵을 그리시오. 아래 수치형 컬럼 중 output_mw와 피어슨 양의 상관관계가 가장 큰 것을 고르시오.",
+      "text": "아래 보기 중 output_mw와 피어슨 양의 상관관계가 가장 큰 변수를 고르시오.",
       "choices": [
         "temperature_c",
         "vacuum_cm_hg",
@@ -152,7 +152,7 @@
       "number": 5
     },
     {
-      "text": "기온 15 ℃ 미만과 기온 25 ℃ 이상의 조건을 각각 적용해 output_mw의 박스차트를 확인하시오. 15 ℃ 미만 그룹의 중앙값에서 25 ℃ 이상 그룹의 중앙값을 뺀 값을 소수점 첫째 자리까지 쓰시오.\n\n중앙값을 뺀 다음 반올림합니다.",
+      "text": "기온이 15 ℃ 미만인 관측의 순발전 출력 중앙값에서 기온이 25 ℃ 이상인 관측의 중앙값을 뺀 값을 소수점 첫째 자리까지 쓰시오.",
       "choices": [],
       "manual": false,
       "numericAnswer": 38.5,
@@ -165,7 +165,7 @@
       "number": 6
     },
     {
-      "text": "vacuum_cm_hg와 output_mw의 산점도를 그리시오. vacuum_cm_hg가 70 이상인 관측 중 가장 높은 순발전 출력을 소수점 첫째 자리까지 쓰시오.",
+      "text": "vacuum_cm_hg가 70 이상인 관측 중 가장 높은 순발전 출력을 소수점 첫째 자리까지 쓰시오.",
       "choices": [],
       "manual": false,
       "numericAnswer": 474.7,
@@ -178,7 +178,7 @@
       "number": 7
     },
     {
-      "text": "pressure_mbar의 분포차트를 그리시오. 아래 기압 범위 중 관측 수가 가장 많은 범위를 고르시오.\n\n막대가 범위 경계와 다르면 각 범위로 필터링하여 행 수를 비교합니다.",
+      "text": "대기압을 시각화하고, 아래 보기 중 관측 수가 가장 많은 기압 범위를 고르시오.",
       "choices": [
         "995 이상 1,000 미만",
         "1,000 이상 1,005 미만",
@@ -199,7 +199,7 @@
       "number": 8
     },
     {
-      "text": "humidity_pct와 output_mw의 산점도를 그리시오. 상대습도가 80% 이상이고 출력이 460 MW 이상인 관측의 개수를 쓰시오.",
+      "text": "상대습도가 80% 이상이고 순발전 출력이 460 MW 이상인 관측의 개수를 쓰시오.",
       "choices": [],
       "manual": false,
       "numericAnswer": 2015,
@@ -212,7 +212,7 @@
       "number": 9
     },
     {
-      "text": "humidity_pct에 Min-Max Scaler를 적용해 0~1 범위로 변환하시오. 가공 데이터를 저장한 뒤 humidity_pct_MS의 중앙값을 소수점 둘째 자리까지 쓰시오.\n\nScale 조정에서 [보기]와 [적용]을 누른 다음 [가공데이터 저장]을 선택합니다.",
+      "text": "humidity_pct를 Min-Max Scaler로 0~1 범위로 변환하고 가공 데이터를 저장하시오. 변환된 컬럼의 중앙값을 소수점 둘째 자리까지 쓰시오.",
       "choices": [],
       "manual": false,
       "numericAnswer": 0.66,
@@ -225,7 +225,7 @@
       "number": 10
     },
     {
-      "text": "세 머신러닝 모델을 같은 조건으로 학습하시오. 평균 MAE가 가장 낮은 모델명과 평균값을 소수점 넷째 자리까지 쓰시오.\n\nLinear Regression, Decision Tree Regressor, Random Forest Regressor를 비교합니다. 학습 데이터 비율은 70%, 교차 검증은 kfold 10로 설정합니다. 모델별 파라미터는 기본값으로 유지합니다.",
+      "text": "세 머신러닝 모델을 학습하고, 평균 MAE가 가장 낮은 모델의 이름과 평균값을 소수점 넷째 자리까지 쓰시오.\n\n모델: Linear Regression, Decision Tree Regressor, Random Forest Regressor\n학습 데이터 비율: 70% · 교차 검증: kfold 10\n그 외 설정은 기본값을 사용하시오.",
       "choices": [],
       "manual": true,
       "answer": "",
@@ -233,25 +233,21 @@
       "table": [
         [
           "작업 데이터",
-          "10번에서 저장한 가공 데이터"
+          "10번에서 가공해 저장한 데이터"
         ],
         [
           "Output",
-          "output_mw · 수치형 회귀"
-        ],
-        [
-          "제외 컬럼",
-          "humidity_pct"
+          "과제의 종속변수"
         ],
         [
           "Input",
-          "temperature_c, vacuum_cm_hg, pressure_mbar, humidity_pct_MS"
+          "10번에서 변환한 컬럼의 원본을 제외한 모든 독립변수"
         ]
       ],
       "number": 11
     },
     {
-      "text": "딥러닝 기준 모델을 아래 설정으로 학습하시오. 테스트 MSE를 소수점 넷째 자리까지 쓰고 모델을 저장하시오.\n\n디코더 regressor, 활성함수와 FC 활성함수 relu. FC 레이어 수 1, 크기 128, 드롭아웃 0, Epochs 20, Batch Size 64. 그 외 설정은 기본값으로 둡니다. 저장할 모델 이름은 power_output_06_dl입니다.",
+      "text": "딥러닝 모델을 학습해 테스트 MSE를 소수점 넷째 자리까지 쓰고, 모델을 저장하시오.\n\n출력 활성함수: relu · FC 활성함수: relu\nFC 레이어 수: 1 · 크기: 128 · 드롭아웃: 0\nEpochs: 20 · Batch Size: 64\n그 외 설정은 기본값을 사용하시오.",
       "choices": [],
       "manual": true,
       "answer": "",
@@ -259,25 +255,21 @@
       "table": [
         [
           "작업 데이터",
-          "10번에서 저장한 가공 데이터"
+          "10번에서 가공해 저장한 데이터"
         ],
         [
           "Output",
-          "output_mw · 수치형 회귀"
-        ],
-        [
-          "제외 컬럼",
-          "humidity_pct"
+          "과제의 종속변수"
         ],
         [
           "Input",
-          "temperature_c, vacuum_cm_hg, pressure_mbar, humidity_pct_MS"
+          "10번에서 변환한 컬럼의 원본을 제외한 모든 독립변수"
         ]
       ],
       "number": 12
     },
     {
-      "text": "AI 모델 활용에서 12번 모델의 변수 영향도를 분석하시오. 출력 변수는 output_mw, 입력 변수는 전체로 지정하시오. 가장 높은 영향을 준 변수 3개를 순서대로 쓰시오.",
+      "text": "12번에서 저장한 모델에서 순발전 출력 예측에 영향이 큰 변수 3개를 순서대로 쓰시오.",
       "choices": [],
       "manual": true,
       "answer": "",
@@ -285,7 +277,7 @@
       "number": 13
     },
     {
-      "text": "12번 모델을 시뮬레이션하시오. 다음 값을 입력하고 예측값을 소수점 둘째 자리까지 반올림하여 MW 단위로 쓰시오.",
+      "text": "12번에서 저장한 모델과 아래 입력값을 사용해 순발전 출력 예측값을 소수점 둘째 자리까지 반올림해 MW 단위로 쓰시오.",
       "choices": [],
       "manual": true,
       "answer": "",
@@ -311,7 +303,7 @@
       "number": 14
     },
     {
-      "text": "12번 모델의 Output 설정에서 드롭아웃만 0.2로 바꾸어 다시 학습하시오. 테스트 MSE를 소수점 넷째 자리까지 쓰고, 12번과 비교해 감소·증가·동일 중 하나로 판단하시오.\n\n작업 데이터와 Input·Output 컬럼, 나머지 학습 설정은 12번과 같습니다.",
+      "text": "12번 모델의 드롭아웃만 0.2로 변경해 다시 학습하시오. 테스트 MSE를 소수점 넷째 자리까지 쓰고, 12번과 비교해 감소·증가·동일 중 하나를 쓰시오.",
       "choices": [],
       "manual": true,
       "answer": "",
@@ -321,8 +313,7 @@
   ],
   "aiduVerified": false,
   "csv": "../resources/regression/set_06/power_output_basic_06.csv"
-}
-  </script>
-  <script src="../assets/set04-quiz.js?v=8" defer></script>
+}</script>
+  <script src="../assets/set04-quiz.js?v=9" defer></script>
 </body>
 </html>

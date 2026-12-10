@@ -80,6 +80,7 @@
     .column-guide .overview-table thead th { width: auto; border-bottom: 1px solid var(--line); }
     .column-guide .overview-table thead th:first-child { width: 38%; }
     .column-guide .overview-table tbody th { background: #fff; font-weight: 700; }
+    .practice-note { margin: 12px 0 0; color: var(--muted); font-size: .9rem; }
     .field-list { margin: 0; padding-left: 18px; }
     .question-text { font-size: 1.03rem; }
     .choices { display: grid; gap: 10px; margin: 24px 0; }
