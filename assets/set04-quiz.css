@@ -162,7 +162,9 @@
       .overview-actions { flex-direction: row; }
       .overview-actions > * { flex: 1; min-width: 0; padding-inline: 8px; text-align: center; }
     }
-    .source-note { margin: 10px 0 0; color: #6b7280; font-size: .75rem; line-height: 1.5; }
+    .source-note { display: grid; gap: 3px; margin: 12px 0 0; color: #6b7280; font-size: .8125rem; line-height: 1.5; }
+    .source-note p { margin: 0; }
+    .source-note strong { margin-right: 4px; color: #475569; }
     .source-note a { color: inherit; text-underline-offset: 2px; }
     .overview-table th, .overview-table td { overflow-wrap: anywhere; }
     .result-card.manual { background: var(--surface); border-color: var(--line); }

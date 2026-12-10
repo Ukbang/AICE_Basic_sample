@@ -69,11 +69,13 @@
           <a class="download-button" href="${escapeHtml(data.csv)}" download>실습 CSV 받기</a>
           <button class="primary" type="button" id="startButton">문항 1 시작</button>
         </div>
-        <p class="source-note">
-          <a href="${escapeHtml(data.sourceUrl)}">${escapeHtml(data.sourceName)}</a> ·
-          <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> ·
-          실습용 가공 (${escapeHtml(data.adaptation)})
-        </p>
+        <div class="source-note">
+          <p><strong>데이터 출처</strong> <a href="${escapeHtml(data.sourceUrl)}">${escapeHtml(data.sourceName)}</a> · ${escapeHtml(data.sourceCredit)}</p>
+          <p><strong>데이터 라이선스</strong> <a href="https://creativecommons.org/licenses/by/4.0/deed.ko">CC BY 4.0 (저작자표시 4.0 국제)</a></p>
+          ${data.upstream ? `<p><strong>이전 가공</strong> <a href="${escapeHtml(data.upstream.url)}">${escapeHtml(data.upstream.name)}</a> · ${escapeHtml(data.upstream.changes)}</p>` : ""}
+          <p><strong>실습용 변경</strong> ${escapeHtml(data.adaptation)}</p>
+          ${data.relatedPapers ? `<p><strong>관련 논문</strong> ${data.relatedPapers.map(([label, url]) => `<a href="${escapeHtml(url)}">${escapeHtml(label)}</a>`).join(" · ")}</p>` : ""}
+        </div>
       `;
       document.querySelector("#startButton").addEventListener("click", () => { state.current = 1; render(); });
     }
