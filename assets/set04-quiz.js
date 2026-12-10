@@ -21,8 +21,10 @@
     function isCorrect(question, value) {
       const normalized = normalize(value);
       if (typeof question.numericAnswer === "number") {
-        const match = normalized.match(/^([+-]?(?:[0-9]+(?:[.][0-9]+)?|[.][0-9]+))(?:일|개|행|건)?$/);
-        return match !== null && Number(match[1]) === question.numericAnswer;
+        const units = (question.answerUnit == null ? ["일", "개", "행", "건"] : [question.answerUnit]).filter(Boolean).map(normalize);
+        const unit = units.find((item) => normalized.endsWith(item));
+        const number = unit ? normalized.slice(0, -unit.length) : normalized;
+        return /^[+-]?(?:[0-9]+(?:[.][0-9]+)?|[.][0-9]+)$/.test(number) && Number(number) === question.numericAnswer;
       }
       return question.accepted.some((item) => normalize(item) === normalized);
     }
@@ -136,6 +138,11 @@
       positionLabel.textContent = "채점 결과";
       stateMeta.textContent = "채점 결과";
       const total = automaticQuestions.length;
+      const usesCriteria = data.aiduVerified === false;
+      const manualLabel = usesCriteria ? "AIDU 채점 기준" : "AIDU 결과 비교";
+      const manualInstructions = usesCriteria
+        ? "11~15번은 각 문항에서 AIDU 실습 채점 기준을 확인하세요."
+        : "11~15번은 각 문항의 AIDU 실행 예시를 열어 확인하세요.";
       const correctCount = automaticQuestions.filter(isQuestionCorrect).length;
       const score = Math.round((correctCount / total) * 100);
       const circumference = 2 * Math.PI * 52;
@@ -153,7 +160,7 @@
           <div class="score-info">
             <div class="score-badge">자동 채점 · 1~10번</div>
             <div class="score-sub">${total}문제 중 ${correctCount}문제 정답</div>
-            <div class="score-sub">11~15번은 각 문항의 AIDU 실행 예시를 열어 확인하세요.</div>
+            <div class="score-sub">${manualInstructions}</div>
           </div>
         </div>
         <div class="result-list">
@@ -161,7 +168,7 @@
             const saved = state.results[question.number];
             const correct = !question.manual && isQuestionCorrect(question);
             const answered = saved && saved.value.trim().length > 0;
-            const status = question.manual ? "AIDU 결과 비교" : correct ? "정답" : "오답";
+            const status = question.manual ? manualLabel : correct ? "정답" : "오답";
             return `
               <button type="button" aria-expanded="false" class="result-card ${question.manual ? "manual" : correct ? "correct" : "wrong"}">
                 <div class="result-card-head">
@@ -173,6 +180,7 @@
                 <div class="result-detail-wrap"><div class="result-detail-inner">
                   <div class="answer-line">내 답변: ${answered ? escapeHtml(saved.value) : "(입력하지 않음)"}</div>
                   ${question.manual ? "" : `<div class="answer-line">정답 ${escapeHtml(question.answer)}</div>`}
+                  ${question.example ? `<div class="answer-line">AIDU 실행 예시 · ${escapeHtml(question.example)}</div>` : ""}
                   <div class="explanation">${escapeHtml(question.explanation)}</div>
                 </div></div>
               </button>
