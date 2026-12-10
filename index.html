@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AICE Basic 샘플문제 모음</title>
+  <title>AICE Basic 연습문제 모음</title>
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
   <style>
     :root {
@@ -38,7 +38,6 @@
       backdrop-filter: blur(16px);
     }
     .brand { margin-bottom: 26px; padding-bottom: 22px; border-bottom: 2px solid var(--navy); }
-    .eyebrow { margin: 0 0 6px; color: var(--navy); font-size: 0.76rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
     h1 { margin: 0; font-weight: 800; font-size: clamp(1.3rem, 2.4vw, 1.7rem); line-height: 1.28; letter-spacing: -0.01em; }
 
     .side-nav { display: flex; flex-direction: column; gap: 8px; }
@@ -86,12 +85,13 @@
       transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
     }
     .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: var(--navy); }
-    .card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 16px; }
     .card-num {
       font-weight: 700; font-size: 0.82rem;
       color: var(--muted); letter-spacing: 0.04em;
     }
     .card-badge {
+      flex: none;
       font-size: 0.72rem; font-weight: 800; padding: 3px 10px; border-radius: 999px;
       border: 1px solid var(--navy); color: var(--navy); background: var(--navy-soft);
       letter-spacing: 0.02em;
@@ -132,12 +132,11 @@
   <main class="app">
     <aside class="rail">
       <div class="brand">
-        <p class="eyebrow">AICE BASIC SAMPLE ARCHIVE</p>
-        <h1>AICE Basic 샘플문제 모음</h1>
+        <h1>AICE Basic 연습문제 모음</h1>
       </div>
       <nav class="side-nav" id="tabbar">
-        <button type="button" data-filter="all" class="active">전체 <span class="count">8</span></button>
-        <button type="button" data-filter="classification">분류 <span class="count">4</span></button>
+        <button type="button" data-filter="all" class="active">전체 <span class="count">9</span></button>
+        <button type="button" data-filter="classification">분류 <span class="count">5</span></button>
         <button type="button" data-filter="regression">회귀 <span class="count">4</span></button>
       </nav>
     </aside>
@@ -147,26 +146,32 @@
           <div class="track-head"><span class="tag"></span><h2>분류 모형</h2></div>
           <div class="grid">
             <a class="card" href="classification/classification_1.html">
-              <div class="card-top"><span class="card-num">SET 01</span><span class="card-badge">분류</span></div>
+              <div class="card-top"><span class="card-num">SET 01 · AICE 샘플 문항</span><span class="card-badge">분류</span></div>
               <h3>[문제 분류#1]<br>고객별 콘텐츠 취향 예측</h3>
               <p class="domain">미디어 · 호러 장르 선호 예측</p>
               <div class="card-meta"><span>12문항</span><span class="go">시작하기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
             </a>
             <a class="card" href="classification/classification_2.html">
-              <div class="card-top"><span class="card-num">SET 02</span><span class="card-badge">분류</span></div>
+              <div class="card-top"><span class="card-num">SET 02 · AICE 샘플 문항</span><span class="card-badge">분류</span></div>
               <h3>[문제 분류#2]<br>고객별 콘텐츠 취향 예측</h3>
               <p class="domain">미디어 · 호러 장르 선호 예측</p>
               <div class="card-meta"><span>15문항</span><span class="go">시작하기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
             </a>
             <a class="card" href="classification/classification_3.html">
-              <div class="card-top"><span class="card-num">SET 03</span><span class="card-badge">분류</span></div>
+              <div class="card-top"><span class="card-num">SET 03 · AICE 샘플 문항</span><span class="card-badge">분류</span></div>
               <h3>[문제 분류#3]<br>고객별 콘텐츠 취향 예측</h3>
               <p class="domain">미디어 · 호러 장르 선호 예측</p>
               <div class="card-meta"><span>15문항</span><span class="go">시작하기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
             </a>
-            <a class="card" href="classification/classification_4.html">
-              <div class="card-top"><span class="card-num">SET 04</span><span class="card-badge">분류</span></div>
-              <h3>[문제 분류#4]<br>호텔 예약 취소 예측</h3>
+            <a class="card" href="https://aice.study/certi/practice/examRoom">
+              <div class="card-top"><span class="card-num">SET 04 · AICE 샘플 문항</span><span class="card-badge">분류</span></div>
+              <h3>[문제 분류#4]<br>심혈관질환 발생 위험 예측</h3>
+              <p class="domain">AICE 공식 목록에서 Basic → 분류 #2 선택</p>
+              <div class="card-meta"><span>15문항</span><span class="go">AICE에서 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+            </a>
+            <a class="card" href="classification/classification_5.html">
+              <div class="card-top"><span class="card-num">SET 05 · 자체 제작 연습문제</span><span class="card-badge">분류</span></div>
+              <h3>[문제 분류#5]<br>호텔 예약 취소 예측</h3>
               <p class="domain">숙박 · 예약 취소 분류</p>
               <div class="card-meta"><span>15문항</span><span class="go">시작하기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
             </a>
@@ -177,25 +182,25 @@
           <div class="track-head"><span class="tag"></span><h2>회귀 모형</h2></div>
           <div class="grid">
             <a class="card" href="regression/regression_1.html">
-              <div class="card-top"><span class="card-num">SET 01</span><span class="card-badge">회귀</span></div>
+              <div class="card-top"><span class="card-num">SET 01 · AICE 샘플 문항</span><span class="card-badge">회귀</span></div>
               <h3>[문제 회귀#1]<br>통신 이용요금 예측</h3>
               <p class="domain">서비스/세일즈 · 납부 예정금액 예측</p>
               <div class="card-meta"><span>11문항</span><span class="go">시작하기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
             </a>
             <a class="card" href="regression/regression_2.html">
-              <div class="card-top"><span class="card-num">SET 02</span><span class="card-badge">회귀</span></div>
+              <div class="card-top"><span class="card-num">SET 02 · AICE 샘플 문항</span><span class="card-badge">회귀</span></div>
               <h3>[문제 회귀#2]<br>통신 이용요금 예측</h3>
               <p class="domain">서비스/세일즈 · 납부 예정금액 예측</p>
               <div class="card-meta"><span>15문항</span><span class="go">시작하기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
             </a>
             <a class="card" href="regression/regression_3.html">
-              <div class="card-top"><span class="card-num">SET 03</span><span class="card-badge">회귀</span></div>
+              <div class="card-top"><span class="card-num">SET 03 · AICE 샘플 문항</span><span class="card-badge">회귀</span></div>
               <h3>[문제 회귀#3]<br>통신 이용요금 예측</h3>
               <p class="domain">서비스/세일즈 · 납부 예정금액 예측</p>
               <div class="card-meta"><span>15문항</span><span class="go">시작하기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
             </a>
             <a class="card" href="regression/regression_4.html">
-              <div class="card-top"><span class="card-num">SET 04</span><span class="card-badge">회귀</span></div>
+              <div class="card-top"><span class="card-num">SET 04 · 자체 제작 연습문제</span><span class="card-badge">회귀</span></div>
               <h3>[문제 회귀#4]<br>서울 따릉이 대여량 예측</h3>
               <p class="domain">교통 · 시간당 대여 건수 예측</p>
               <div class="card-meta"><span>15문항</span><span class="go">시작하기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
@@ -203,7 +208,7 @@
           </div>
         </section>
 
-        <footer>AICE Basic 샘플문제 모음 · 학습용</footer>
+        <footer>AICE Basic 연습문제 모음 · 학습용</footer>
       </main>
     </section>
   </main>
