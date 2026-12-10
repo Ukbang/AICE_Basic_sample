@@ -158,11 +158,8 @@
       .answer-panel { grid-template-columns: 1fr; }
       .secondary, .primary { width: 100%; }
     }
-    .downloads { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
-    .downloads a { border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 8px 14px; color: var(--navy-deep); font-weight: 700; }
-    .practice-note, .source-note { color: var(--muted); font-size: .9rem; }
-    .source-note a { color: var(--navy-deep); }
-    summary { cursor: pointer; font-weight: 700; }
+    .overview a { color: var(--navy-deep); }
+    .source-note { color: var(--muted); font-size: .9rem; }
     .overview-table th, .overview-table td { overflow-wrap: anywhere; }
     .result-card.manual { background: var(--surface); border-color: var(--line); }
     .result-card.manual .result-card-status { color: var(--navy-deep); background: var(--navy-soft); }

@@ -58,22 +58,18 @@
     function renderOverview() {
       positionLabel.textContent = "개요";
       stateMeta.textContent = "개요";
+      const columns = data.columns.map(([name, description]) => `${name} · ${description}`).join("\n");
       page.innerHTML = `
         <h2>${escapeHtml(data.title)}</h2>
-        <div class="overview">${escapeHtml(data.overview)}</div>
-        <div class="downloads">
+        <div class="overview">${escapeHtml(data.overview)}
+
+          데이터 컬럼명
+          ${escapeHtml(columns)}
+
           <a href="${escapeHtml(data.csv)}" download>실습 CSV 받기</a>
-          <a href="${escapeHtml(data.pdf)}" download>문제지 PDF 받기</a>
-        </div>
-        <p class="practice-note">1~10번은 자동 채점합니다. 11~15번은 AIDU 실행 예시와 비교해 확인합니다.</p>
-        <details>
-          <summary>데이터 컬럼 설명</summary>
-          ${tableMarkup(data.columns)}
-        </details>
-        <p class="source-note">${escapeHtml(data.adaptation)}
-          <a href="${escapeHtml(data.sourceUrl)}">${escapeHtml(data.sourceName)}</a>
-          <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
-        </p>
+
+          <span class="source-note">데이터 출처 · <a href="${escapeHtml(data.sourceUrl)}">${escapeHtml(data.sourceName)}</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+          ${escapeHtml(data.adaptation)}</span></div>
         <div class="actions"><span></span><button class="primary" type="button" id="startButton">문항 1 시작</button></div>
       `;
       document.querySelector("#startButton").addEventListener("click", () => { state.current = 1; render(); });

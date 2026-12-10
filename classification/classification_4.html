@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>[분류 SET 04] 호텔 예약 취소 예측</title>
+  <title>[문제 분류#4] [숙박] 호텔 예약 취소 예측</title>
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
-  <link rel="stylesheet" href="../assets/set04-quiz.css">
+  <link rel="stylesheet" href="../assets/set04-quiz.css?v=2">
 </head>
 <body>
   <main class="app">
@@ -32,10 +32,9 @@
     </section>
   </main>
   <script id="quiz-data" type="application/json">{
-  "title": "[분류 SET 04] 호텔 예약 취소 예측",
-  "overview": "호텔 예약팀은 예약이 들어왔을 때 취소 가능성이 높은 건을 미리 파악하려고 합니다. 예약을 접수할 때 알 수 있는 정보와 이전 예약 이력으로 해당 예약의 취소 여부를 예측하세요.\n\nAIDU에서 hotel_bookings_basic_04.csv을 가져오세요. 예약 1건 = 1행. 취소 여부는 Canceled(취소), Not_Canceled(미취소)로 표시합니다.\n\n1~9번은 처음 가져온 CSV, 11~15번은 10번의 가공 데이터로 풉니다. 5~9번은 시각화 분석에서 데이터 범위를 12,000행으로 설정합니다. 모델 문항은 학습 결과와 시뮬레이션 화면을 확인하여 답을 작성하세요.",
+  "title": "[문제 분류#4] [숙박] 호텔 예약 취소 예측",
+  "overview": "주제  [숙박] 호텔 예약 취소 예측\n배경  호텔 예약팀은 예약이 들어왔을 때 취소 가능성이 높은 건을 미리 파악하려고 합니다.\n과제명  예약 접수 시점에 알 수 있는 정보와 이전 예약 이력으로 해당 예약의 취소 여부를 예측하는 AI 모델을 만들어보세요.\n\n실습 CSV를 내려받아 AIDU에서 가져오세요. 한 행은 예약 한 건입니다. 1~9번은 처음 가져온 데이터로 풀고, 5~9번의 시각화에서는 범위를 12,000행으로 설정하세요. 11~15번은 10번에서 가공한 데이터로 풀고 채점 화면의 AIDU 실행 예시와 비교하세요.",
   "csv": "../resources/set_04/hotel_bookings_basic_04.csv",
-  "pdf": "../resources/set_04/hotel_booking_set_04_questions.pdf",
   "columns": [
     [
       "hotel",
@@ -364,6 +363,6 @@
     }
   ]
 }</script>
-  <script src="../assets/set04-quiz.js" defer></script>
+  <script src="../assets/set04-quiz.js?v=2" defer></script>
 </body>
 </html>
