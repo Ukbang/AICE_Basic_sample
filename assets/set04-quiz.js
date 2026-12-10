@@ -60,14 +60,14 @@
     function renderOverview() {
       positionLabel.textContent = "개요";
       stateMeta.textContent = "개요";
-      const columns = data.columns.map(([name, description]) => `${name} · ${description}`).join("\n");
       const practice = data.practice ? `\n\n<strong>실습 안내</strong>\n${escapeHtml(data.practice)}` : "";
       page.innerHTML = `
         <h2>${escapeHtml(data.title)}</h2>
-        <div class="overview">${escapeHtml(data.overview)}
-
-          데이터 컬럼명
-          ${escapeHtml(columns)}${practice}</div>
+        <div class="overview">${escapeHtml(data.overview)}${practice}</div>
+        <section class="column-guide" aria-labelledby="column-guide-title">
+          <h3 id="column-guide-title">데이터 컬럼 설명</h3>
+          ${tableMarkup(data.columns, ["컬럼명", "설명"])}
+        </section>
         <div class="actions overview-actions">
           <a class="download-button" href="${escapeHtml(data.csv)}" download>실습 CSV 받기</a>
           <button class="primary" type="button" id="startButton">문항 1 시작</button>
@@ -83,8 +83,9 @@
       document.querySelector("#startButton").addEventListener("click", () => { state.current = 1; render(); });
     }
 
-    function tableMarkup(rows) {
-      return `<table class="overview-table"><tbody>
+    function tableMarkup(rows, headings) {
+      const header = headings ? `<thead><tr>${headings.map(heading => `<th scope="col">${escapeHtml(heading)}</th>`).join("")}</tr></thead>` : "";
+      return `<table class="overview-table">${header}<tbody>
         ${rows.map(([key, value]) => `<tr><th scope="row">${escapeHtml(key)}</th><td>${escapeHtml(value)}</td></tr>`).join("")}
       </tbody></table>`;
     }

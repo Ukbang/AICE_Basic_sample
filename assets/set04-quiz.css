@@ -73,6 +73,13 @@
     .overview-table th, .overview-table td { vertical-align: top; padding: 15px 16px; border-bottom: 1px solid var(--line); text-align: left; }
     .overview-table tr:last-child th, .overview-table tr:last-child td { border-bottom: none; }
     .overview-table th { width: 150px; background: var(--surface); font-weight: 800; }
+    .column-guide { margin-top: 24px; }
+    .column-guide h3 { margin: 0; font-size: 1.05rem; }
+    .column-guide .overview-table { margin-top: 10px; table-layout: fixed; font-size: .92rem; }
+    .column-guide .overview-table th, .column-guide .overview-table td { padding: 10px clamp(8px, 2vw, 16px); }
+    .column-guide .overview-table thead th { width: auto; border-bottom: 1px solid var(--line); }
+    .column-guide .overview-table thead th:first-child { width: 38%; }
+    .column-guide .overview-table tbody th { background: #fff; font-weight: 700; }
     .field-list { margin: 0; padding-left: 18px; }
     .question-text { font-size: 1.03rem; }
     .choices { display: grid; gap: 10px; margin: 24px 0; }
