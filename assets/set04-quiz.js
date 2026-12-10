@@ -59,12 +59,13 @@
       positionLabel.textContent = "개요";
       stateMeta.textContent = "개요";
       const columns = data.columns.map(([name, description]) => `${name} · ${description}`).join("\n");
+      const practice = data.practice ? `\n\n<strong>실습 안내</strong>\n${escapeHtml(data.practice)}` : "";
       page.innerHTML = `
         <h2>${escapeHtml(data.title)}</h2>
         <div class="overview">${escapeHtml(data.overview)}
 
           데이터 컬럼명
-          ${escapeHtml(columns)}</div>
+          ${escapeHtml(columns)}${practice}</div>
         <div class="actions overview-actions">
           <a class="download-button" href="${escapeHtml(data.csv)}" download>실습 CSV 받기</a>
           <button class="primary" type="button" id="startButton">문항 1 시작</button>
