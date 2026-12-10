@@ -66,11 +66,12 @@
           데이터 컬럼명
           ${escapeHtml(columns)}
 
-          <a href="${escapeHtml(data.csv)}" download>실습 CSV 받기</a>
-
           <span class="source-note">데이터 출처 · <a href="${escapeHtml(data.sourceUrl)}">${escapeHtml(data.sourceName)}</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
           ${escapeHtml(data.adaptation)}</span></div>
-        <div class="actions"><span></span><button class="primary" type="button" id="startButton">문항 1 시작</button></div>
+        <div class="actions overview-actions">
+          <a class="download-button" href="${escapeHtml(data.csv)}" download>실습 CSV 받기</a>
+          <button class="primary" type="button" id="startButton">문항 1 시작</button>
+        </div>
       `;
       document.querySelector("#startButton").addEventListener("click", () => { state.current = 1; render(); });
     }
