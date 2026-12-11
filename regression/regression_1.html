@@ -114,7 +114,6 @@
         "회귀모형",
         "다중 분류모형"
       ],
-      "manual": false,
       "answer": "③ 회귀모형",
       "explanation": "시간당 대여 건수라는 수치값을 예측합니다.",
       "accepted": [
@@ -134,7 +133,6 @@
         "hour",
         "functioning_day"
       ],
-      "manual": false,
       "answer": "① rented_bike_count",
       "explanation": "시간당 대여 건수를 출력값으로 지정합니다. 기온과 시간대 등은 예측에 사용할 입력입니다.",
       "accepted": [
@@ -149,7 +147,6 @@
       "number": 3,
       "text": "한 시간에 기록된 최대 대여 건수를 쓰시오.",
       "choices": [],
-      "manual": false,
       "answer": "3,556건",
       "explanation": "rented_bike_count의 최댓값(Max)은 3,556입니다.",
       "accepted": [
@@ -161,7 +158,6 @@
       "number": 4,
       "text": "functioning_day가 No인 관측은 몇 행인지 쓰시오.",
       "choices": [],
-      "manual": false,
       "answer": "295행",
       "explanation": "functioning_day의 값별 빈도에서 No는 295행, Yes는 8,465행입니다. 비운영 295행의 대여량 0도 분석에 포함됩니다.",
       "accepted": [
@@ -178,7 +174,6 @@
         "solar_radiation_mj_m2",
         "temperature_c"
       ],
-      "manual": false,
       "answer": "④ temperature_c",
       "explanation": "대여 건수와의 상관계수는 기온 0.5386, 일사량 0.2618, 풍속 0.1211, 습도 -0.1998입니다.",
       "accepted": [
@@ -198,7 +193,6 @@
         "Autumn",
         "Winter"
       ],
-      "manual": false,
       "answer": "② Summer",
       "explanation": "계절별 중앙값은 Spring 583, Summer 905.5, Autumn 763.5, Winter 203입니다.",
       "accepted": [
@@ -213,7 +207,6 @@
       "number": 7,
       "text": "No Holiday 그룹의 대여 건수 중앙값에서 Holiday 그룹의 중앙값을 뺀 값을 소수점 첫째 자리까지 쓰시오.",
       "choices": [],
-      "manual": false,
       "answer": "284.5건",
       "explanation": "No Holiday의 중앙값은 524.5, Holiday의 중앙값은 240입니다. 차이는 284.5건입니다.",
       "accepted": [
@@ -230,7 +223,6 @@
         "18시",
         "23시"
       ],
-      "manual": false,
       "answer": "③ 18시",
       "explanation": "운영 여부에 관계없이 같은 hour끼리 묶어 비교합니다. 각 중앙값은 08시 728건, 12시 709건, 18시 1,548건, 23시 656건입니다.",
       "accepted": [
@@ -245,7 +237,6 @@
       "number": 9,
       "text": "강수량이 5 mm 이상인 관측 중 최대 대여 건수를 쓰시오.",
       "choices": [],
-      "manual": false,
       "answer": "858건",
       "explanation": "rainfall_mm ≥ 5인 71행 가운데 rented_bike_count의 최대값을 확인하면 858건입니다.",
       "accepted": [
@@ -257,7 +248,6 @@
       "number": 10,
       "text": "humidity_pct를 Min-Max Scaler로 0~1 범위로 변환하고 가공 데이터를 저장하시오. 변환된 컬럼의 중앙값을 소수점 둘째 자리까지 쓰시오.",
       "choices": [],
-      "manual": false,
       "answer": "0.58",
       "explanation": "AIDU 기술통계에서 humidity_pct_MS의 중앙값은 0.58입니다. 반올림 전 계산은 (57 - 0) ÷ (98 - 0)입니다.",
       "accepted": [

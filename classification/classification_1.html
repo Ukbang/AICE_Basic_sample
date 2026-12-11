@@ -101,7 +101,6 @@
         "군집모형",
         "시계열모형"
       ],
-      "manual": false,
       "answer": "② 분류모형",
       "explanation": "예측할 값은 취소와 미취소의 두 범주입니다.",
       "accepted": [
@@ -121,7 +120,6 @@
         "hotel",
         "is_canceled"
       ],
-      "manual": false,
       "answer": "④ is_canceled",
       "explanation": "현재 예약의 결과가 목표입니다. previous_cancellations는 과거 취소 건수입니다.",
       "accepted": [
@@ -136,7 +134,6 @@
       "number": 3,
       "text": "country_code의 결측치 개수를 쓰시오.",
       "choices": [],
-      "manual": false,
       "answer": "61개",
       "explanation": "country_code에 값이 있는 행은 11,939개입니다. 전체 12,000개에서 빼면 61개입니다.",
       "accepted": [
@@ -148,7 +145,6 @@
       "number": 4,
       "text": "lead_time의 중앙값을 쓰시오.",
       "choices": [],
-      "manual": false,
       "answer": "70일",
       "explanation": "lead_time의 50번째 백분위수(Median)를 확인합니다. 평균은 약 104.84일입니다.",
       "accepted": [
@@ -165,7 +161,6 @@
         "previous_cancellations",
         "stays_in_weekend_nights"
       ],
-      "manual": false,
       "answer": "② stays_in_week_nights",
       "explanation": "lead_time과의 상관계수는 주중 숙박 일수 0.1749, 성인 수 0.0987, 이전 취소 건수 0.0893, 주말 숙박 일수 0.0879입니다.",
       "accepted": [
@@ -180,7 +175,6 @@
       "number": 6,
       "text": "City Hotel의 예약 중 취소된 예약은 몇 건인지 쓰시오.",
       "choices": [],
-      "manual": false,
       "answer": "3,368건",
       "explanation": "hotel로 그룹을 나누고 is_canceled별 빈도를 표시합니다. City Hotel의 취소는 3,368건, 미취소는 4,557건입니다.",
       "accepted": [
@@ -192,7 +186,6 @@
       "number": 7,
       "text": "취소 여부별로 lead_time을 시각화하고, Canceled 그룹의 중앙값을 쓰시오.",
       "choices": [],
-      "manual": false,
       "answer": "113일",
       "explanation": "박스 안의 중앙값 선을 확인합니다. Canceled의 중앙값은 113일, Not_Canceled는 45일입니다.",
       "accepted": [
@@ -209,7 +202,6 @@
         "2일",
         "3일"
       ],
-      "manual": false,
       "answer": "① 0일",
       "explanation": "0일은 5,209건, 1일은 3,061건, 2일은 3,368건, 3일은 121건입니다. 값 하나를 막대 하나로 비교합니다.",
       "accepted": [
@@ -225,7 +217,6 @@
       "number": 9,
       "text": "예약 경로가 Online TA이고 보증금 유형이 No Deposit인 예약은 몇 건인지 쓰시오.",
       "choices": [],
-      "manual": false,
       "answer": "5,634건",
       "explanation": "Online TA에서 보증금 없음 5,634건, Non Refund 3건, Refundable 2건입니다. 세 막대의 합은 5,639건입니다.",
       "accepted": [
@@ -237,7 +228,6 @@
       "number": 10,
       "text": "country_code의 결측치를 최빈값으로 대체하고 가공 데이터를 저장하시오. 변환된 컬럼에서 최빈값에 해당하는 예약 건수를 쓰시오.",
       "choices": [],
-      "manual": false,
       "answer": "4,921건",
       "explanation": "원본 country_code의 최빈값은 PRT(4,860건)입니다. 결측치 61건을 모두 PRT로 채우면 4,921건이 되며, 변환 컬럼에 결측치가 남지 않습니다.",
       "accepted": [
