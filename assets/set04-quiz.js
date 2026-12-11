@@ -1,5 +1,5 @@
     const data = JSON.parse(document.querySelector("#quiz-data").textContent);
-    const state = { current: 0, results: {}, graded: false };
+    const state = { current: 0, results: {}, graded: false, answerKey: null };
     const page = document.querySelector("#page");
     const questionNav = document.querySelector("#questionNav");
     const positionLabel = document.querySelector("#positionLabel");
@@ -29,8 +29,9 @@
     }
 
     function isQuestionCorrect(question) {
+      const key = state.answerKey?.[question.number];
       const saved = state.results[question.number];
-      return isCorrect(question, saved ? saved.value : "");
+      return Boolean(key && isCorrect(key, saved ? saved.value : ""));
     }
 
     function renderNav() {
@@ -47,7 +48,7 @@
         button.textContent = question.number;
         const result = state.results[question.number];
         let statusClass = "";
-        if (state.graded) statusClass = isQuestionCorrect(question) ? "correct" : "wrong";
+        if (state.graded && state.answerKey[question.number]) statusClass = isQuestionCorrect(question) ? "correct" : "wrong";
         else if (result && result.value.trim()) statusClass = "answered";
         button.className = [state.current === index + 1 ? "active" : "", statusClass].join(" ").trim();
         button.disabled = locked;
@@ -99,10 +100,6 @@
         <h2>문항 ${question.number}</h2>
         <div class="question-text">${escapeHtml(question.text)}</div>
         ${question.table ? tableMarkup(question.table) : ""}
-        ${question.reference ? `<section class="reference-output" aria-labelledby="reference-output-title">
-          <h3 id="reference-output-title">채점 기준 실행 결과</h3>
-          <p>실습 CSV로 별도 산출한 결과입니다. 답안은 아래 값을 기준으로 제출하세요.</p>
-          ${tableMarkup(question.reference, [question.referenceLabel, "결과"])}</section>` : ""}
         <form class="answer-panel${question.choices.length ? " with-choices" : ""}" id="answerForm">
           ${question.choices.length ? `<div class="choices" role="radiogroup" aria-label="보기">
             ${question.choices.map((choice, index) => `<label class="choice"><input type="radio" name="answer" value="${index + 1}"${saved?.value === String(index + 1) ? " checked" : ""}><span>(${index + 1}) ${escapeHtml(choice)}</span></label>`).join("")}</div>`
@@ -131,11 +128,32 @@
         renderNav();
       });
       document.querySelector("#prevButton").addEventListener("click", () => { state.current = Math.max(0, state.current - 1); render(); });
-      document.querySelector("#nextButton").addEventListener("click", () => {
+      const nextButton = document.querySelector("#nextButton");
+      nextButton.addEventListener("click", async () => {
         saveCurrentAnswer();
-        if (isLast) { state.graded = true; state.current = "results"; }
-        else { state.current = state.current + 1; }
-        render();
+        if (!isLast) {
+          state.current += 1;
+          render();
+          return;
+        }
+        nextButton.disabled = true;
+        try {
+          const response = await fetch(data.answerKey, { cache: "no-cache" });
+          if (!response.ok) throw new Error("Answer key request failed");
+          const key = await response.json();
+          if (!data.questions.some((item) => key[item.number])) throw new Error("Missing answer key");
+          if (!nextButton.isConnected) return;
+          state.answerKey = key;
+          state.graded = true;
+          state.current = "results";
+          render();
+        } catch {
+          if (!nextButton.isConnected) return;
+          nextButton.disabled = false;
+          const feedback = document.querySelector("#feedback");
+          feedback.className = "feedback show";
+          feedback.textContent = "채점 자료를 불러오지 못했습니다. 답안은 저장되어 있으니 다시 시도해 주세요.";
+        }
       });
     }
 
@@ -147,8 +165,10 @@
     function renderResults() {
       positionLabel.textContent = "채점 결과";
       stateMeta.textContent = "채점 결과";
-      const total = data.questions.length;
-      const correctCount = data.questions.filter(isQuestionCorrect).length;
+      const gradedQuestions = data.questions.filter((question) => state.answerKey[question.number]);
+      const total = gradedQuestions.length;
+      const pending = data.questions.length - total;
+      const correctCount = gradedQuestions.filter(isQuestionCorrect).length;
       const score = Math.round((correctCount / total) * 100);
       const circumference = 2 * Math.PI * 52;
       const dash = (score / 100) * circumference;
@@ -163,29 +183,31 @@
             <div class="donut-center"><div class="num">${score}<span>점</span></div></div>
           </div>
           <div class="score-info">
-            <div class="score-badge">자동 채점 · 전체 ${total}문항</div>
-            <div class="score-sub">${total}문제 중 ${correctCount}문제 정답</div>
+            <div class="score-badge">자동채점 ${total}문항</div>
+            <div class="score-sub">자동채점 ${total}문항 중 ${correctCount}문항 정답</div>
+            ${pending ? `<div class="score-sub">AIDU 실행 답안 ${pending}문항은 점수 산정에서 제외됩니다.</div>` : ""}
           </div>
         </div>
         <div class="result-list">
           ${data.questions.map((question) => {
             const saved = state.results[question.number];
+            const key = state.answerKey[question.number];
             const correct = isQuestionCorrect(question);
             const answered = saved && saved.value.trim().length > 0;
             const selected = question.choices[Number(saved?.value) - 1];
             const submitted = selected ? `(${saved.value}) ${selected}` : saved?.value;
             return `
-              <button type="button" aria-expanded="false" class="result-card ${correct ? "correct" : "wrong"}">
+              <button type="button" aria-expanded="false" class="result-card ${key ? (correct ? "correct" : "wrong") : "practice"}">
                 <div class="result-card-head">
                   <span class="result-card-num">문제 ${question.number}</span>
-                  <span class="result-card-status">${correct ? "정답" : "오답"}</span>
+                  <span class="result-card-status">${key ? (correct ? "정답" : "오답") : "실습 답안"}</span>
                   <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg>
                 </div>
                 <div class="result-card-q">${escapeHtml(question.text)}</div>
                 <div class="result-detail-wrap"><div class="result-detail-inner">
                   <div class="answer-line">내 답변: ${answered ? escapeHtml(submitted) : "(입력하지 않음)"}</div>
-                  <div class="answer-line">정답 ${escapeHtml(question.answer)}</div>
-                  <div class="explanation">${escapeHtml(question.explanation)}</div>
+                  ${key ? `<div class="answer-line">정답 ${escapeHtml(key.answer)}</div>
+                  <div class="explanation">${escapeHtml(key.explanation)}</div>` : ""}
                 </div></div>
               </button>
             `;
@@ -201,7 +223,7 @@
       const answered = Object.values(state.results).filter((result) => result.value.trim().length > 0).length;
       if (state.graded) {
         const correct = data.questions.filter(isQuestionCorrect).length;
-        scoreLabel.textContent = `${correct} / ${data.questions.length}`;
+        scoreLabel.textContent = `${correct} / ${Object.keys(state.answerKey).length}`;
       } else {
         scoreLabel.textContent = `${answered} / ${data.questions.length}`;
       }

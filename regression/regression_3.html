@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>[문제 회귀#3] [에너지] 발전소 시간별 순발전 출력 예측</title>
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
-  <link rel="stylesheet" href="../assets/set04-quiz.css?v=9">
+  <link rel="stylesheet" href="../assets/set04-quiz.css?v=10">
 </head>
 <body>
   <main class="app">
@@ -70,16 +70,6 @@
         "분류모형",
         "군집모형"
       ],
-      "answer": "② 회귀모형",
-      "explanation": "예측할 값은 연속적인 수치이므로 회귀모형입니다.",
-      "accepted": [
-        "회귀모형",
-        "2",
-        "(2)",
-        "2번",
-        "②",
-        "② 회귀모형"
-      ],
       "number": 1
     },
     {
@@ -90,40 +80,16 @@
         "temperature_c",
         "humidity_pct"
       ],
-      "answer": "② output_mw",
-      "explanation": "output_mw 컬럼은 발전소의 시간별 순발전 출력을 나타냅니다.",
-      "accepted": [
-        "output_mw",
-        "2",
-        "(2)",
-        "2번",
-        "②",
-        "② output_mw"
-      ],
       "number": 2
     },
     {
       "text": "output_mw의 최댓값을 소수점 첫째 자리까지 쓰시오.",
       "choices": [],
-      "numericAnswer": 495.8,
-      "answer": "495.8 MW",
-      "answerUnit": "MW",
-      "explanation": "시간별 순발전 출력의 최댓값은 495.8 MW입니다.",
-      "accepted": [
-        "495.8"
-      ],
       "number": 3
     },
     {
       "text": "humidity_pct의 중앙값을 소수점 둘째 자리까지 쓰시오.",
       "choices": [],
-      "numericAnswer": 74.98,
-      "answer": "74.98 %",
-      "answerUnit": "%",
-      "explanation": "상대습도 중앙값은 74.98%입니다.",
-      "accepted": [
-        "74.98"
-      ],
       "number": 4
     },
     {
@@ -134,40 +100,16 @@
         "pressure_mbar",
         "humidity_pct"
       ],
-      "answer": "③ pressure_mbar",
-      "explanation": "피어슨 상관계수는 temperature_c -0.948, vacuum_cm_hg -0.870, pressure_mbar 0.518, humidity_pct 0.390입니다. 가장 큰 양의 값은 pressure_mbar입니다.",
-      "accepted": [
-        "pressure_mbar",
-        "3",
-        "(3)",
-        "3번",
-        "③",
-        "③ pressure_mbar"
-      ],
       "number": 5
     },
     {
       "text": "기온이 15 ℃ 미만인 관측의 순발전 출력 중앙값에서 기온이 25 ℃ 이상인 관측의 중앙값을 뺀 값을 소수점 첫째 자리까지 쓰시오.",
       "choices": [],
-      "numericAnswer": 38.5,
-      "answer": "38.5 MW",
-      "answerUnit": "MW",
-      "explanation": "두 그룹의 중앙값은 각각 474.41 MW와 435.94 MW입니다. 차이는 38.5 MW입니다.",
-      "accepted": [
-        "38.5"
-      ],
       "number": 6
     },
     {
       "text": "vacuum_cm_hg가 70 이상인 관측 중 가장 높은 순발전 출력을 소수점 첫째 자리까지 쓰시오.",
       "choices": [],
-      "numericAnswer": 474.7,
-      "answer": "474.7 MW",
-      "answerUnit": "MW",
-      "explanation": "조건에 해당하는 관측의 output_mw 최댓값은 474.7 MW입니다.",
-      "accepted": [
-        "474.7"
-      ],
       "number": 7
     },
     {
@@ -178,51 +120,25 @@
         "1,005 이상 1,010 미만",
         "1,010 이상 1,015 미만"
       ],
-      "answer": "④ 1,010 이상 1,015 미만",
-      "explanation": "보기 순서대로 각 범위의 관측 수는 59행, 598행, 2,273행, 3,114행입니다.",
-      "accepted": [
-        "1,010 이상 1,015 미만",
-        "4",
-        "(4)",
-        "4번",
-        "④",
-        "④ 1,010 이상 1,015 미만"
-      ],
       "number": 8
     },
     {
       "text": "상대습도가 80% 이상이고 순발전 출력이 460 MW 이상인 관측의 개수를 쓰시오.",
       "choices": [],
-      "numericAnswer": 2015,
-      "answer": "2015 행",
-      "answerUnit": "행",
-      "explanation": "humidity_pct ≥ 80, output_mw ≥ 460을 동시에 만족하는 관측은 2,015행입니다.",
-      "accepted": [
-        "2015"
-      ],
       "number": 9
     },
     {
       "text": "humidity_pct를 Min-Max Scaler로 0~1 범위로 변환하고 가공 데이터를 저장하시오. 변환된 컬럼의 중앙값을 소수점 둘째 자리까지 쓰시오.",
       "choices": [],
-      "numericAnswer": 0.66,
-      "answer": "0.66",
-      "answerUnit": "",
-      "explanation": "최솟값 25.56, 최댓값 100.16, 원본 중앙값 74.975를 이용해 (중앙값 − 최솟값) ÷ (최댓값 − 최솟값)을 계산하면 0.66입니다.",
-      "accepted": [
-        "0.66"
-      ],
       "number": 10
     },
     {
-      "text": "세 머신러닝 모델을 학습하시오. 기준 실행 결과에서 평균 MAE가 가장 낮은 모델을 고르시오.\n\n모델: Linear Regression, Decision Tree Regressor, Random Forest Regressor\n학습 데이터 비율: 70% · 교차 검증: kfold 10\n그 외 설정은 기본값을 사용하시오.",
+      "text": "세 머신러닝 모델을 학습하시오. 교차검증 결과에서 평균 MAE가 가장 낮은 모델을 고르시오.\n\n모델: Linear Regression, Decision Tree Regressor, Random Forest Regressor\n학습 데이터 비율: 70% · 교차 검증: kfold 10\n그 외 설정은 기본값을 사용하시오.",
       "choices": [
         "Linear Regression",
         "Decision Tree Regressor",
         "Random Forest Regressor"
       ],
-      "answer": "③ Random Forest Regressor",
-      "explanation": "기준 실행에서 Random Forest Regressor의 평균 MAE는 2.4732입니다. 세 모델 중 가장 낮은 값입니다.",
       "table": [
         [
           "작업 데이터",
@@ -237,35 +153,11 @@
           "10번에서 변환한 컬럼의 원본을 제외한 모든 독립변수"
         ]
       ],
-      "number": 11,
-      "accepted": [
-        "3",
-        "(3)",
-        "③",
-        "Random Forest Regressor",
-        "③ Random Forest Regressor"
-      ],
-      "referenceLabel": "모델별 평균 MAE",
-      "reference": [
-        [
-          "Linear Regression",
-          "3.6098"
-        ],
-        [
-          "Decision Tree Regressor",
-          "3.2166"
-        ],
-        [
-          "Random Forest Regressor",
-          "2.4732"
-        ]
-      ]
+      "number": 11
     },
     {
-      "text": "다음 설정으로 딥러닝 모델을 학습하고 저장하시오. 기준 실행 결과의 테스트 MSE를 소수점 넷째 자리까지 쓰시오.\n\n출력 활성함수: relu · FC 활성함수: relu\nFC 레이어 수: 1 · 크기: 128 · 드롭아웃: 0\nEpochs: 20 · Batch Size: 64\n그 외 설정은 기본값을 사용하시오.",
+      "text": "다음 설정으로 딥러닝 모델을 학습하고 저장하시오. 학습 결과의 테스트 MSE를 소수점 넷째 자리까지 쓰시오.\n\n출력 활성함수: relu · FC 활성함수: relu\nFC 레이어 수: 1 · 크기: 128 · 드롭아웃: 0\nEpochs: 20 · Batch Size: 64\n그 외 설정은 기본값을 사용하시오.",
       "choices": [],
-      "answer": "18.0704",
-      "explanation": "테스트 데이터로 평가한 MSE는 18.0704입니다. 학습 데이터에서 구한 지표와 구별합니다.",
       "table": [
         [
           "작업 데이터",
@@ -280,69 +172,16 @@
           "10번에서 변환한 컬럼의 원본을 제외한 모든 독립변수"
         ]
       ],
-      "number": 12,
-      "accepted": [],
-      "numericAnswer": 18.0704,
-      "answerUnit": "",
-      "referenceLabel": "평가 지표",
-      "reference": [
-        [
-          "학습 MSE",
-          "17.3578"
-        ],
-        [
-          "테스트 MAE",
-          "3.3084"
-        ],
-        [
-          "테스트 MSE",
-          "18.0704"
-        ]
-      ]
+      "number": 12
     },
     {
-      "text": "12번에서 저장한 모델의 변수 중요도를 확인하시오. 기준 실행 결과에서 output_mw 예측에 영향을 주는 상위 3개 변수에 포함되지 않는 것을 고르시오.",
-      "choices": [
-        "humidity_pct_MS",
-        "temperature_c",
-        "vacuum_cm_hg",
-        "pressure_mbar"
-      ],
-      "answer": "④ pressure_mbar",
-      "explanation": "기준 실행에서 중요도 상위 3개는 temperature_c, vacuum_cm_hg, humidity_pct_MS입니다. pressure_mbar는 이 순위에 포함되지 않습니다.",
-      "number": 13,
-      "accepted": [
-        "4",
-        "(4)",
-        "④",
-        "pressure_mbar",
-        "④ pressure_mbar"
-      ],
-      "referenceLabel": "입력 변수별 중요도",
-      "reference": [
-        [
-          "humidity_pct_MS",
-          "7.8879"
-        ],
-        [
-          "pressure_mbar",
-          "3.5626"
-        ],
-        [
-          "temperature_c",
-          "393.6956"
-        ],
-        [
-          "vacuum_cm_hg",
-          "30.6900"
-        ]
-      ]
-    },
-    {
-      "text": "12번에서 저장한 모델과 아래 입력값으로 시뮬레이션하시오. 기준 실행 결과에서 output_mw의 예측값을 소수점 둘째 자리까지 반올림하여 쓰시오.",
+      "text": "12번에서 저장한 모델의 변수 중요도를 확인하시오. 예측에 가장 큰 영향을 준 입력 변수의 컬럼명을 쓰시오.",
       "choices": [],
-      "answer": "446.85 MW",
-      "explanation": "기준 실행의 예측값 446.847380 MW을 문항에서 요구한 자리까지 반올림하면 446.85 MW입니다.",
+      "number": 13
+    },
+    {
+      "text": "12번에서 저장한 모델과 아래 입력값으로 시뮬레이션하시오. output_mw의 예측값을 소수점 둘째 자리까지 반올림하여 쓰시오.",
+      "choices": [],
       "table": [
         [
           "temperature_c",
@@ -361,46 +200,17 @@
           "0.60"
         ]
       ],
-      "number": 14,
-      "accepted": [],
-      "numericAnswer": 446.85,
-      "answerUnit": "MW",
-      "referenceLabel": "시뮬레이션 결과",
-      "reference": [
-        [
-          "output_mw 예측값",
-          "446.847380 MW"
-        ]
-      ]
+      "number": 14
     },
     {
-      "text": "12번 모델의 드롭아웃만 0.2로 변경해 다시 학습하시오. 기준 실행 결과의 테스트 MSE를 소수점 넷째 자리까지 쓰시오.",
+      "text": "12번 모델의 드롭아웃만 0.2로 변경해 다시 학습하시오. 학습 결과의 테스트 MSE를 소수점 넷째 자리까지 쓰시오.",
       "choices": [],
-      "answer": "18.2839",
-      "explanation": "드롭아웃만 0.2로 변경한 기준 실행의 테스트 MSE는 18.2839입니다.",
-      "number": 15,
-      "accepted": [],
-      "numericAnswer": 18.2839,
-      "answerUnit": "",
-      "referenceLabel": "재학습 평가 지표",
-      "reference": [
-        [
-          "학습 MSE",
-          "17.6199"
-        ],
-        [
-          "테스트 MAE",
-          "3.3433"
-        ],
-        [
-          "테스트 MSE",
-          "18.2839"
-        ]
-      ]
+      "number": 15
     }
   ],
-  "csv": "../resources/regression/set_06/power_output_basic_06.csv"
+  "csv": "../resources/regression/set_06/power_output_basic_06.csv",
+  "answerKey": "../assets/grading/regression_3.json"
 }</script>
-  <script src="../assets/set04-quiz.js?v=10" defer></script>
+  <script src="../assets/set04-quiz.js?v=11" defer></script>
 </body>
 </html>

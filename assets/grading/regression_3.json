@@ -1,0 +1,104 @@
+{
+  "1": {
+    "answer": "② 회귀모형",
+    "accepted": [
+      "회귀모형",
+      "2",
+      "(2)",
+      "2번",
+      "②",
+      "② 회귀모형"
+    ],
+    "explanation": "예측할 값은 연속적인 수치이므로 회귀모형입니다."
+  },
+  "2": {
+    "answer": "② output_mw",
+    "accepted": [
+      "output_mw",
+      "2",
+      "(2)",
+      "2번",
+      "②",
+      "② output_mw"
+    ],
+    "explanation": "output_mw 컬럼은 발전소의 시간별 순발전 출력을 나타냅니다."
+  },
+  "3": {
+    "answer": "495.8 MW",
+    "accepted": [
+      "495.8"
+    ],
+    "numericAnswer": 495.8,
+    "answerUnit": "MW",
+    "explanation": "시간별 순발전 출력의 최댓값은 495.8 MW입니다."
+  },
+  "4": {
+    "answer": "74.98 %",
+    "accepted": [
+      "74.98"
+    ],
+    "numericAnswer": 74.98,
+    "answerUnit": "%",
+    "explanation": "상대습도 중앙값은 74.98%입니다."
+  },
+  "5": {
+    "answer": "③ pressure_mbar",
+    "accepted": [
+      "pressure_mbar",
+      "3",
+      "(3)",
+      "3번",
+      "③",
+      "③ pressure_mbar"
+    ],
+    "explanation": "피어슨 상관계수는 temperature_c -0.948, vacuum_cm_hg -0.870, pressure_mbar 0.518, humidity_pct 0.390입니다. 가장 큰 양의 값은 pressure_mbar입니다."
+  },
+  "6": {
+    "answer": "38.5 MW",
+    "accepted": [
+      "38.5"
+    ],
+    "numericAnswer": 38.5,
+    "answerUnit": "MW",
+    "explanation": "두 그룹의 중앙값은 각각 474.41 MW와 435.94 MW입니다. 차이는 38.5 MW입니다."
+  },
+  "7": {
+    "answer": "474.7 MW",
+    "accepted": [
+      "474.7"
+    ],
+    "numericAnswer": 474.7,
+    "answerUnit": "MW",
+    "explanation": "조건에 해당하는 관측의 output_mw 최댓값은 474.7 MW입니다."
+  },
+  "8": {
+    "answer": "④ 1,010 이상 1,015 미만",
+    "accepted": [
+      "1,010 이상 1,015 미만",
+      "4",
+      "(4)",
+      "4번",
+      "④",
+      "④ 1,010 이상 1,015 미만"
+    ],
+    "explanation": "보기 순서대로 각 범위의 관측 수는 59행, 598행, 2,273행, 3,114행입니다."
+  },
+  "9": {
+    "answer": "2015 행",
+    "accepted": [
+      "2015"
+    ],
+    "numericAnswer": 2015,
+    "answerUnit": "행",
+    "explanation": "humidity_pct ≥ 80, output_mw ≥ 460을 동시에 만족하는 관측은 2,015행입니다."
+  },
+  "10": {
+    "answer": "0.66",
+    "accepted": [
+      "0.66"
+    ],
+    "numericAnswer": 0.66,
+    "answerUnit": "",
+    "explanation": "최솟값 25.56, 최댓값 100.16, 원본 중앙값 74.975를 이용해 (중앙값 − 최솟값) ÷ (최댓값 − 최솟값)을 계산하면 0.66입니다."
+  }
+}

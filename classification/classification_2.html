@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>[문제 분류#2] [금융] 정기예금 가입 여부 예측</title>
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
-  <link rel="stylesheet" href="../assets/set04-quiz.css?v=9">
+  <link rel="stylesheet" href="../assets/set04-quiz.css?v=10">
 </head>
 <body>
   <main class="app">
@@ -82,16 +82,6 @@
         "시계열모형",
         "회귀모형"
       ],
-      "answer": "② 분류모형",
-      "explanation": "예측할 값은 두 범주 중 하나이므로 분류모형입니다.",
-      "accepted": [
-        "분류모형",
-        "2",
-        "(2)",
-        "2번",
-        "②",
-        "② 분류모형"
-      ],
       "number": 1
     },
     {
@@ -102,76 +92,31 @@
         "subscribed",
         "housing_loan"
       ],
-      "answer": "③ subscribed",
-      "explanation": "subscribed 컬럼은 정기예금 가입 여부을 나타냅니다.",
-      "accepted": [
-        "subscribed",
-        "3",
-        "(3)",
-        "3번",
-        "③",
-        "③ subscribed"
-      ],
       "number": 2
     },
     {
       "text": "job의 결측치 개수를 쓰시오.",
       "choices": [],
-      "numericAnswer": 38,
-      "answer": "38 행",
-      "answerUnit": "행",
-      "explanation": "job의 빈칸은 38개입니다.",
-      "accepted": [
-        "38"
-      ],
       "number": 3
     },
     {
       "text": "balance_eur의 중앙값을 쓰시오.",
       "choices": [],
-      "numericAnswer": 444,
-      "answer": "444 유로",
-      "answerUnit": "유로",
-      "explanation": "balance_eur의 중앙값(Median)은 444유로입니다.",
-      "accepted": [
-        "444"
-      ],
       "number": 4
     },
     {
       "text": "주택대출이 없고 정기예금에 가입한 관측의 개수를 쓰시오.",
       "choices": [],
-      "numericAnswer": 301,
-      "answer": "301 건",
-      "answerUnit": "건",
-      "explanation": "housing_loan이 no이고 subscribed가 yes인 조합은 301행입니다.",
-      "accepted": [
-        "301"
-      ],
       "number": 5
     },
     {
       "text": "정기예금 가입 여부별로 balance_eur를 시각화하고, 가입 그룹의 잔액 중앙값을 쓰시오.",
       "choices": [],
-      "numericAnswer": 710,
-      "answer": "710 유로",
-      "answerUnit": "유로",
-      "explanation": "yes 그룹의 balance_eur 중앙값은 710유로입니다.",
-      "accepted": [
-        "710"
-      ],
       "number": 6
     },
     {
       "text": "정기예금에 가입했고 이전 캠페인 접촉 횟수가 0회인 관측의 개수를 쓰시오.",
       "choices": [],
-      "numericAnswer": 337,
-      "answer": "337 건",
-      "answerUnit": "건",
-      "explanation": "yes 그룹에서 prior_contacts가 0인 빈도는 337입니다.",
-      "accepted": [
-        "337"
-      ],
       "number": 7
     },
     {
@@ -182,51 +127,25 @@
         "blue-collar",
         "management"
       ],
-      "answer": "④ management",
-      "explanation": "가입 관측 수는 admin. 58건, technician 83건, blue-collar 69건, management 131건입니다.",
-      "accepted": [
-        "management",
-        "4",
-        "(4)",
-        "4번",
-        "④",
-        "④ management"
-      ],
       "number": 8
     },
     {
       "text": "정기예금 가입 관측 중 잔액이 1,000유로 이상 2,000유로 미만인 관측의 개수를 쓰시오.",
       "choices": [],
-      "numericAnswer": 80,
-      "answer": "80 건",
-      "answerUnit": "건",
-      "explanation": "yes 그룹에서 1,000 ≤ balance_eur < 2,000인 관측은 80행입니다.",
-      "accepted": [
-        "80"
-      ],
       "number": 9
     },
     {
       "text": "job의 결측치를 최빈값으로 대체하고 가공 데이터를 저장하시오. 변환된 컬럼에서 최빈값에 해당하는 관측의 개수를 쓰시오.",
       "choices": [],
-      "numericAnswer": 1007,
-      "answer": "1007 건",
-      "answerUnit": "건",
-      "explanation": "원본 job의 최빈값은 management입니다. 결측치 38개를 이 값으로 채우면 job_IM에서 management인 관측은 1,007건입니다.",
-      "accepted": [
-        "1007"
-      ],
       "number": 10
     },
     {
-      "text": "세 머신러닝 모델을 학습하시오. 기준 실행 결과에서 평균 Accuracy가 가장 높은 모델을 고르시오.\n\n모델: Logistic Regression, Decision Tree, Random Forest\n학습 데이터 비율: 70% · 교차 검증: stratifiedkfold 10\n그 외 설정은 기본값을 사용하시오.",
+      "text": "세 머신러닝 모델을 학습하시오. 교차검증 결과에서 평균 Accuracy가 가장 높은 모델을 고르시오.\n\n모델: Logistic Regression, Decision Tree, Random Forest\n학습 데이터 비율: 70% · 교차 검증: stratifiedkfold 10\n그 외 설정은 기본값을 사용하시오.",
       "choices": [
         "Logistic Regression",
         "Decision Tree",
         "Random Forest"
       ],
-      "answer": "① Logistic Regression",
-      "explanation": "기준 실행에서 Logistic Regression의 평균 Accuracy는 0.8951입니다. 세 모델 중 가장 높은 값입니다.",
       "table": [
         [
           "작업 데이터",
@@ -241,35 +160,11 @@
           "10번에서 변환한 컬럼의 원본을 제외한 모든 독립변수"
         ]
       ],
-      "number": 11,
-      "accepted": [
-        "1",
-        "(1)",
-        "①",
-        "Logistic Regression",
-        "① Logistic Regression"
-      ],
-      "referenceLabel": "모델별 평균 Accuracy",
-      "reference": [
-        [
-          "Logistic Regression",
-          "0.8951"
-        ],
-        [
-          "Decision Tree",
-          "0.8151"
-        ],
-        [
-          "Random Forest",
-          "0.8530"
-        ]
-      ]
+      "number": 11
     },
     {
-      "text": "다음 설정으로 딥러닝 모델을 학습하고 저장하시오. 기준 실행 결과의 테스트 Accuracy를 소수점 넷째 자리까지 쓰시오.\n\n출력 활성함수: softmax · FC 활성함수: relu\nFC 레이어 수: 1 · 크기: 128 · 드롭아웃: 0\nEpochs: 20 · Batch Size: 64\n범주형 입력의 인코더: sparse\n그 외 설정은 기본값을 사용하시오.",
+      "text": "다음 설정으로 딥러닝 모델을 학습하고 저장하시오. 학습 결과의 테스트 Accuracy를 소수점 넷째 자리까지 쓰시오.\n\n출력 활성함수: softmax · FC 활성함수: relu\nFC 레이어 수: 1 · 크기: 128 · 드롭아웃: 0\nEpochs: 20 · Batch Size: 64\n범주형 입력의 인코더: sparse\n그 외 설정은 기본값을 사용하시오.",
       "choices": [],
-      "answer": "0.8843",
-      "explanation": "테스트 데이터로 평가한 Accuracy는 0.8843입니다. 학습 데이터에서 구한 지표와 구별합니다.",
       "table": [
         [
           "작업 데이터",
@@ -284,84 +179,19 @@
           "10번에서 변환한 컬럼의 원본을 제외한 모든 독립변수"
         ]
       ],
-      "number": 12,
-      "accepted": [],
-      "numericAnswer": 0.8843,
-      "answerUnit": "",
-      "referenceLabel": "평가 지표",
-      "reference": [
-        [
-          "학습 Accuracy",
-          "0.9011"
-        ],
-        [
-          "테스트 Loss",
-          "0.3452"
-        ],
-        [
-          "테스트 Accuracy",
-          "0.8843"
-        ]
-      ]
+      "number": 12
     },
     {
-      "text": "12번에서 저장한 모델의 변수 중요도를 확인하시오. 기준 실행 결과에서 subscribed 예측에 영향을 주는 상위 5개 변수에 포함되지 않는 것을 고르시오.",
-      "choices": [
-        "balance_eur",
-        "housing_loan",
-        "prior_outcome",
-        "prior_contacts"
-      ],
-      "answer": "④ prior_contacts",
-      "explanation": "기준 실행에서 중요도 상위 5개는 prior_outcome, housing_loan, balance_eur, personal_loan, job_IM입니다. prior_contacts는 이 순위에 포함되지 않습니다.",
-      "number": 13,
-      "accepted": [
-        "4",
-        "(4)",
-        "④",
-        "prior_contacts",
-        "④ prior_contacts"
-      ],
-      "referenceLabel": "입력 변수별 중요도",
-      "reference": [
-        [
-          "balance_eur",
-          "0.0076"
-        ],
-        [
-          "education",
-          "0.0045"
-        ],
-        [
-          "housing_loan",
-          "0.0119"
-        ],
-        [
-          "job_IM",
-          "0.0047"
-        ],
-        [
-          "personal_loan",
-          "0.0048"
-        ],
-        [
-          "prior_contacts",
-          "0.0021"
-        ],
-        [
-          "prior_outcome",
-          "0.0319"
-        ]
-      ]
+      "text": "12번에서 저장한 모델의 변수 중요도를 확인하시오. 예측에 가장 큰 영향을 준 입력 변수의 컬럼명을 쓰시오.",
+      "choices": [],
+      "number": 13
     },
     {
-      "text": "12번에서 저장한 모델과 아래 입력값으로 시뮬레이션하시오. 기준 실행 결과에서 subscribed의 예측 범주를 고르시오.",
+      "text": "12번에서 저장한 모델과 아래 입력값으로 시뮬레이션하시오. subscribed의 예측 범주를 고르시오.",
       "choices": [
         "no",
         "yes"
       ],
-      "answer": "② yes",
-      "explanation": "기준 실행에서 yes의 예측 확률은 0.9446입니다. 확률이 큰 범주를 선택합니다.",
       "table": [
         [
           "job_IM",
@@ -392,54 +222,17 @@
           "success"
         ]
       ],
-      "number": 14,
-      "accepted": [
-        "2",
-        "(2)",
-        "②",
-        "yes",
-        "② yes"
-      ],
-      "referenceLabel": "범주별 예측 확률",
-      "reference": [
-        [
-          "no",
-          "0.0554"
-        ],
-        [
-          "yes",
-          "0.9446"
-        ]
-      ]
+      "number": 14
     },
     {
-      "text": "12번 모델의 드롭아웃만 0.2로 변경해 다시 학습하시오. 기준 실행 결과의 테스트 Accuracy를 소수점 넷째 자리까지 쓰시오.",
+      "text": "12번 모델의 드롭아웃만 0.2로 변경해 다시 학습하시오. 학습 결과의 테스트 Accuracy를 소수점 넷째 자리까지 쓰시오.",
       "choices": [],
-      "answer": "0.8858",
-      "explanation": "드롭아웃만 0.2로 변경한 기준 실행의 테스트 Accuracy는 0.8858입니다.",
-      "number": 15,
-      "accepted": [],
-      "numericAnswer": 0.8858,
-      "answerUnit": "",
-      "referenceLabel": "재학습 평가 지표",
-      "reference": [
-        [
-          "학습 Accuracy",
-          "0.9004"
-        ],
-        [
-          "테스트 Loss",
-          "0.3369"
-        ],
-        [
-          "테스트 Accuracy",
-          "0.8858"
-        ]
-      ]
+      "number": 15
     }
   ],
-  "csv": "../resources/classification/set_06/bank_deposit_basic_06.csv"
+  "csv": "../resources/classification/set_06/bank_deposit_basic_06.csv",
+  "answerKey": "../assets/grading/classification_2.json"
 }</script>
-  <script src="../assets/set04-quiz.js?v=10" defer></script>
+  <script src="../assets/set04-quiz.js?v=11" defer></script>
 </body>
 </html>

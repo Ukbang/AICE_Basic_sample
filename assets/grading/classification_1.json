@@ -1,0 +1,115 @@
+{
+  "1": {
+    "answer": "② 분류모형",
+    "accepted": [
+      "② 분류모형",
+      "2",
+      "(2)",
+      "2번",
+      "분류모형"
+    ],
+    "explanation": "예측할 값은 취소와 미취소의 두 범주입니다."
+  },
+  "2": {
+    "answer": "④ is_canceled",
+    "accepted": [
+      "④ is_canceled",
+      "4",
+      "(4)",
+      "4번",
+      "is_canceled"
+    ],
+    "explanation": "현재 예약의 결과가 목표입니다. previous_cancellations는 과거 취소 건수입니다."
+  },
+  "3": {
+    "answer": "61개",
+    "accepted": [
+      "61개"
+    ],
+    "numericAnswer": 61,
+    "explanation": "country_code에 값이 있는 행은 11,939개입니다. 전체 12,000개에서 빼면 61개입니다."
+  },
+  "4": {
+    "answer": "70일",
+    "accepted": [
+      "70일"
+    ],
+    "numericAnswer": 70,
+    "explanation": "lead_time의 50번째 백분위수(Median)를 확인합니다. 평균은 약 104.84일입니다."
+  },
+  "5": {
+    "answer": "② stays_in_week_nights",
+    "accepted": [
+      "② stays_in_week_nights",
+      "2",
+      "(2)",
+      "2번",
+      "stays_in_week_nights"
+    ],
+    "explanation": "lead_time과의 상관계수는 주중 숙박 일수 0.1749, 성인 수 0.0987, 이전 취소 건수 0.0893, 주말 숙박 일수 0.0879입니다."
+  },
+  "6": {
+    "answer": "3,368건",
+    "accepted": [
+      "3,368건"
+    ],
+    "numericAnswer": 3368,
+    "explanation": "hotel로 그룹을 나누고 is_canceled별 빈도를 표시합니다. City Hotel의 취소는 3,368건, 미취소는 4,557건입니다."
+  },
+  "7": {
+    "answer": "113일",
+    "accepted": [
+      "113일"
+    ],
+    "numericAnswer": 113,
+    "explanation": "박스 안의 중앙값 선을 확인합니다. Canceled의 중앙값은 113일, Not_Canceled는 45일입니다."
+  },
+  "8": {
+    "answer": "① 0일",
+    "accepted": [
+      "① 0일",
+      "1",
+      "(1)",
+      "1번",
+      "0일",
+      "0"
+    ],
+    "explanation": "0일은 5,209건, 1일은 3,061건, 2일은 3,368건, 3일은 121건입니다. 값 하나를 막대 하나로 비교합니다."
+  },
+  "9": {
+    "answer": "5,634건",
+    "accepted": [
+      "5,634건"
+    ],
+    "numericAnswer": 5634,
+    "explanation": "Online TA에서 보증금 없음 5,634건, Non Refund 3건, Refundable 2건입니다. 세 막대의 합은 5,639건입니다."
+  },
+  "10": {
+    "answer": "4,921건",
+    "accepted": [
+      "4,921건"
+    ],
+    "numericAnswer": 4921,
+    "explanation": "원본 country_code의 최빈값은 PRT(4,860건)입니다. 결측치 61건을 모두 PRT로 채우면 4,921건이 되며, 변환 컬럼에 결측치가 남지 않습니다."
+  },
+  "11": {
+    "answer": "③ Random Forest",
+    "accepted": [
+      "3",
+      "(3)",
+      "③",
+      "Random Forest"
+    ],
+    "explanation": "AIDU 실습에서 세 모델의 교차검증 평균 Accuracy를 비교합니다."
+  },
+  "14": {
+    "answer": "② Canceled",
+    "accepted": [
+      "2",
+      "(2)",
+      "②",
+      "Canceled"
+    ],
+    "explanation": "AIDU 시뮬레이션 화면에서 확률이 가장 높은 예측 범주를 확인합니다."
+  }
+}

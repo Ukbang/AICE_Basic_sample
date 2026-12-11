@@ -1,0 +1,101 @@
+{
+  "1": {
+    "answer": "② 분류모형",
+    "accepted": [
+      "분류모형",
+      "2",
+      "(2)",
+      "2번",
+      "②",
+      "② 분류모형"
+    ],
+    "explanation": "예측할 값은 두 범주 중 하나이므로 분류모형입니다."
+  },
+  "2": {
+    "answer": "③ subscribed",
+    "accepted": [
+      "subscribed",
+      "3",
+      "(3)",
+      "3번",
+      "③",
+      "③ subscribed"
+    ],
+    "explanation": "subscribed 컬럼은 정기예금 가입 여부을 나타냅니다."
+  },
+  "3": {
+    "answer": "38 행",
+    "accepted": [
+      "38"
+    ],
+    "numericAnswer": 38,
+    "answerUnit": "행",
+    "explanation": "job의 빈칸은 38개입니다."
+  },
+  "4": {
+    "answer": "444 유로",
+    "accepted": [
+      "444"
+    ],
+    "numericAnswer": 444,
+    "answerUnit": "유로",
+    "explanation": "balance_eur의 중앙값(Median)은 444유로입니다."
+  },
+  "5": {
+    "answer": "301 건",
+    "accepted": [
+      "301"
+    ],
+    "numericAnswer": 301,
+    "answerUnit": "건",
+    "explanation": "housing_loan이 no이고 subscribed가 yes인 조합은 301행입니다."
+  },
+  "6": {
+    "answer": "710 유로",
+    "accepted": [
+      "710"
+    ],
+    "numericAnswer": 710,
+    "answerUnit": "유로",
+    "explanation": "yes 그룹의 balance_eur 중앙값은 710유로입니다."
+  },
+  "7": {
+    "answer": "337 건",
+    "accepted": [
+      "337"
+    ],
+    "numericAnswer": 337,
+    "answerUnit": "건",
+    "explanation": "yes 그룹에서 prior_contacts가 0인 빈도는 337입니다."
+  },
+  "8": {
+    "answer": "④ management",
+    "accepted": [
+      "management",
+      "4",
+      "(4)",
+      "4번",
+      "④",
+      "④ management"
+    ],
+    "explanation": "가입 관측 수는 admin. 58건, technician 83건, blue-collar 69건, management 131건입니다."
+  },
+  "9": {
+    "answer": "80 건",
+    "accepted": [
+      "80"
+    ],
+    "numericAnswer": 80,
+    "answerUnit": "건",
+    "explanation": "yes 그룹에서 1,000 ≤ balance_eur < 2,000인 관측은 80행입니다."
+  },
+  "10": {
+    "answer": "1007 건",
+    "accepted": [
+      "1007"
+    ],
+    "numericAnswer": 1007,
+    "answerUnit": "건",
+    "explanation": "원본 job의 최빈값은 management입니다. 결측치 38개를 이 값으로 채우면 job_IM에서 management인 관측은 1,007건입니다."
+  }
+}

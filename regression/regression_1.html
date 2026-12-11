@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>[문제 회귀#1] [교통] 서울 따릉이 대여량 예측</title>
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
-  <link rel="stylesheet" href="../assets/set04-quiz.css?v=9">
+  <link rel="stylesheet" href="../assets/set04-quiz.css?v=10">
 </head>
 <body>
   <main class="app">
@@ -113,15 +113,6 @@
         "이진 분류모형",
         "회귀모형",
         "다중 분류모형"
-      ],
-      "answer": "③ 회귀모형",
-      "explanation": "시간당 대여 건수라는 수치값을 예측합니다.",
-      "accepted": [
-        "③ 회귀모형",
-        "3",
-        "(3)",
-        "3번",
-        "회귀모형"
       ]
     },
     {
@@ -132,38 +123,17 @@
         "temperature_c",
         "hour",
         "functioning_day"
-      ],
-      "answer": "① rented_bike_count",
-      "explanation": "시간당 대여 건수를 출력값으로 지정합니다. 기온과 시간대 등은 예측에 사용할 입력입니다.",
-      "accepted": [
-        "① rented_bike_count",
-        "1",
-        "(1)",
-        "1번",
-        "rented_bike_count"
       ]
     },
     {
       "number": 3,
       "text": "한 시간에 기록된 최대 대여 건수를 쓰시오.",
-      "choices": [],
-      "answer": "3,556건",
-      "explanation": "rented_bike_count의 최댓값(Max)은 3,556입니다.",
-      "accepted": [
-        "3,556건"
-      ],
-      "numericAnswer": 3556.0
+      "choices": []
     },
     {
       "number": 4,
       "text": "functioning_day가 No인 관측은 몇 행인지 쓰시오.",
-      "choices": [],
-      "answer": "295행",
-      "explanation": "functioning_day의 값별 빈도에서 No는 295행, Yes는 8,465행입니다. 비운영 295행의 대여량 0도 분석에 포함됩니다.",
-      "accepted": [
-        "295행"
-      ],
-      "numericAnswer": 295.0
+      "choices": []
     },
     {
       "number": 5,
@@ -172,15 +142,6 @@
         "humidity_pct",
         "wind_speed_mps",
         "solar_radiation_mj_m2",
-        "temperature_c"
-      ],
-      "answer": "④ temperature_c",
-      "explanation": "대여 건수와의 상관계수는 기온 0.5386, 일사량 0.2618, 풍속 0.1211, 습도 -0.1998입니다.",
-      "accepted": [
-        "④ temperature_c",
-        "4",
-        "(4)",
-        "4번",
         "temperature_c"
       ]
     },
@@ -192,27 +153,12 @@
         "Summer",
         "Autumn",
         "Winter"
-      ],
-      "answer": "② Summer",
-      "explanation": "계절별 중앙값은 Spring 583, Summer 905.5, Autumn 763.5, Winter 203입니다.",
-      "accepted": [
-        "② Summer",
-        "2",
-        "(2)",
-        "2번",
-        "Summer"
       ]
     },
     {
       "number": 7,
       "text": "No Holiday 그룹의 대여 건수 중앙값에서 Holiday 그룹의 중앙값을 뺀 값을 소수점 첫째 자리까지 쓰시오.",
-      "choices": [],
-      "answer": "284.5건",
-      "explanation": "No Holiday의 중앙값은 524.5, Holiday의 중앙값은 240입니다. 차이는 284.5건입니다.",
-      "accepted": [
-        "284.5건"
-      ],
-      "numericAnswer": 284.5
+      "choices": []
     },
     {
       "number": 8,
@@ -222,42 +168,21 @@
         "12시",
         "18시",
         "23시"
-      ],
-      "answer": "③ 18시",
-      "explanation": "운영 여부에 관계없이 같은 hour끼리 묶어 비교합니다. 각 중앙값은 08시 728건, 12시 709건, 18시 1,548건, 23시 656건입니다.",
-      "accepted": [
-        "③ 18시",
-        "3",
-        "(3)",
-        "3번",
-        "18시"
       ]
     },
     {
       "number": 9,
       "text": "강수량이 5 mm 이상인 관측 중 최대 대여 건수를 쓰시오.",
-      "choices": [],
-      "answer": "858건",
-      "explanation": "rainfall_mm ≥ 5인 71행 가운데 rented_bike_count의 최대값을 확인하면 858건입니다.",
-      "accepted": [
-        "858건"
-      ],
-      "numericAnswer": 858.0
+      "choices": []
     },
     {
       "number": 10,
       "text": "humidity_pct를 Min-Max Scaler로 0~1 범위로 변환하고 가공 데이터를 저장하시오. 변환된 컬럼의 중앙값을 소수점 둘째 자리까지 쓰시오.",
-      "choices": [],
-      "answer": "0.58",
-      "explanation": "AIDU 기술통계에서 humidity_pct_MS의 중앙값은 0.58입니다. 반올림 전 계산은 (57 - 0) ÷ (98 - 0)입니다.",
-      "accepted": [
-        "0.58"
-      ],
-      "numericAnswer": 0.58
+      "choices": []
     },
     {
       "number": 11,
-      "text": "세 머신러닝 모델을 학습하시오. 기준 실행 결과에서 평균 MAE가 가장 낮은 모델을 고르시오.\n\n모델: Linear Regression, Decision Tree Regressor, Random Forest Regressor\n학습 데이터 비율: 70% · 교차 검증: kfold 10\n그 외 설정은 기본값을 사용하시오.",
+      "text": "세 머신러닝 모델을 학습하시오. 교차검증 결과에서 평균 MAE가 가장 낮은 모델을 고르시오.\n\n모델: Linear Regression, Decision Tree Regressor, Random Forest Regressor\n학습 데이터 비율: 70% · 교차 검증: kfold 10\n그 외 설정은 기본값을 사용하시오.",
       "choices": [
         "Linear Regression",
         "Decision Tree Regressor",
@@ -276,35 +201,11 @@
           "Input",
           "10번에서 변환한 컬럼의 원본과 날짜(date)을 제외한 모든 독립변수"
         ]
-      ],
-      "accepted": [
-        "3",
-        "(3)",
-        "③",
-        "Random Forest Regressor",
-        "③ Random Forest Regressor"
-      ],
-      "answer": "③ Random Forest Regressor",
-      "explanation": "기준 실행에서 Random Forest Regressor의 평균 MAE는 144.4023입니다. 세 모델 중 가장 낮은 값입니다.",
-      "referenceLabel": "모델별 평균 MAE",
-      "reference": [
-        [
-          "Linear Regression",
-          "323.3916"
-        ],
-        [
-          "Decision Tree Regressor",
-          "189.6105"
-        ],
-        [
-          "Random Forest Regressor",
-          "144.4023"
-        ]
       ]
     },
     {
       "number": 12,
-      "text": "다음 설정으로 딥러닝 모델을 학습하고 저장하시오. 기준 실행 결과의 테스트 MSE를 소수점 넷째 자리까지 쓰시오.\n\n출력 활성함수: relu · FC 활성함수: relu\nFC 레이어 수: 1 · 크기: 128 · 드롭아웃: 0\nEpochs: 20 · Batch Size: 64\n범주형 입력의 인코더: sparse\n그 외 설정은 기본값을 사용하시오.",
+      "text": "다음 설정으로 딥러닝 모델을 학습하고 저장하시오. 학습 결과의 테스트 MSE를 소수점 넷째 자리까지 쓰시오.\n\n출력 활성함수: relu · FC 활성함수: relu\nFC 레이어 수: 1 · 크기: 128 · 드롭아웃: 0\nEpochs: 20 · Batch Size: 64\n범주형 입력의 인코더: sparse\n그 외 설정은 기본값을 사용하시오.",
       "choices": [],
       "table": [
         [
@@ -319,97 +220,21 @@
           "Input",
           "10번에서 변환한 컬럼의 원본과 날짜(date)을 제외한 모든 독립변수"
         ]
-      ],
-      "accepted": [],
-      "answer": "108350.1488",
-      "explanation": "테스트 데이터로 평가한 MSE는 108350.1488입니다. 학습 데이터에서 구한 지표와 구별합니다.",
-      "numericAnswer": 108350.1488,
-      "answerUnit": "",
-      "referenceLabel": "평가 지표",
-      "reference": [
-        [
-          "학습 MSE",
-          "93885.1309"
-        ],
-        [
-          "테스트 MAE",
-          "219.3319"
-        ],
-        [
-          "테스트 MSE",
-          "108350.1488"
-        ]
       ]
     },
     {
       "number": 13,
-      "text": "12번에서 저장한 모델의 변수 중요도를 확인하시오. 기준 실행 결과에서 rented_bike_count 예측에 영향을 주는 상위 5개 변수에 포함되지 않는 것을 고르시오.",
+      "text": "12번에서 저장한 모델에서 시간당 대여 건수 예측에 영향을 주는 상위 3개 변수에 포함되지 않는 것을 고르시오.",
       "choices": [
         "hour",
-        "season",
-        "holiday",
-        "temperature_c"
-      ],
-      "accepted": [
-        "3",
-        "(3)",
-        "③",
-        "holiday",
-        "③ holiday"
-      ],
-      "answer": "③ holiday",
-      "explanation": "기준 실행에서 중요도 상위 5개는 season, temperature_c, hour, humidity_pct_MS, functioning_day입니다. holiday는 이 순위에 포함되지 않습니다.",
-      "referenceLabel": "입력 변수별 중요도",
-      "reference": [
-        [
-          "functioning_day",
-          "59675.4124"
-        ],
-        [
-          "holiday",
-          "2201.8418"
-        ],
-        [
-          "hour",
-          "161461.1960"
-        ],
-        [
-          "humidity_pct_MS",
-          "62640.1707"
-        ],
-        [
-          "rainfall_mm",
-          "25245.1844"
-        ],
-        [
-          "season",
-          "229465.6740"
-        ],
-        [
-          "snowfall_cm",
-          "3353.3436"
-        ],
-        [
-          "solar_radiation_mj_m2",
-          "33790.1615"
-        ],
-        [
-          "temperature_c",
-          "186614.6655"
-        ],
-        [
-          "visibility_10m",
-          "9792.4100"
-        ],
-        [
-          "wind_speed_mps",
-          "8246.5241"
-        ]
+        "humidity_pct_MS",
+        "visibility_10m",
+        "solar_radiation_mj_m2"
       ]
     },
     {
       "number": 14,
-      "text": "12번에서 저장한 모델과 아래 입력값으로 시뮬레이션하시오. 기준 실행 결과에서 rented_bike_count의 예측값을 반올림하여 정수로 쓰시오.",
+      "text": "12번에서 저장한 모델과 아래 입력값으로 시뮬레이션하시오. rented_bike_count의 예측값을 반올림하여 정수로 건 단위로 쓰시오.",
       "choices": [],
       "table": [
         [
@@ -456,47 +281,16 @@
           "functioning_day",
           "Yes"
         ]
-      ],
-      "accepted": [],
-      "answer": "2080 건",
-      "explanation": "기준 실행의 예측값 2079.817891 건을 문항에서 요구한 자리까지 반올림하면 2080 건입니다.",
-      "numericAnswer": 2080.0,
-      "answerUnit": "건",
-      "referenceLabel": "시뮬레이션 결과",
-      "reference": [
-        [
-          "rented_bike_count 예측값",
-          "2079.817891 건"
-        ]
       ]
     },
     {
       "number": 15,
-      "text": "12번 모델의 드롭아웃만 0.2로 변경해 다시 학습하시오. 기준 실행 결과의 테스트 MSE를 소수점 넷째 자리까지 쓰시오.",
-      "choices": [],
-      "accepted": [],
-      "answer": "124415.5458",
-      "explanation": "드롭아웃만 0.2로 변경한 기준 실행의 테스트 MSE는 124415.5458입니다.",
-      "numericAnswer": 124415.5458,
-      "answerUnit": "",
-      "referenceLabel": "재학습 평가 지표",
-      "reference": [
-        [
-          "학습 MSE",
-          "113390.4068"
-        ],
-        [
-          "테스트 MAE",
-          "242.3087"
-        ],
-        [
-          "테스트 MSE",
-          "124415.5458"
-        ]
-      ]
+      "text": "12번 모델의 드롭아웃만 0.2로 변경해 다시 학습하시오. 학습 결과의 테스트 MSE를 소수점 넷째 자리까지 쓰시오.",
+      "choices": []
     }
-  ]
+  ],
+  "answerKey": "../assets/grading/regression_1.json"
 }</script>
-  <script src="../assets/set04-quiz.js?v=10" defer></script>
+  <script src="../assets/set04-quiz.js?v=11" defer></script>
 </body>
 </html>

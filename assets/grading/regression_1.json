@@ -1,0 +1,107 @@
+{
+  "1": {
+    "answer": "③ 회귀모형",
+    "accepted": [
+      "③ 회귀모형",
+      "3",
+      "(3)",
+      "3번",
+      "회귀모형"
+    ],
+    "explanation": "시간당 대여 건수라는 수치값을 예측합니다."
+  },
+  "2": {
+    "answer": "① rented_bike_count",
+    "accepted": [
+      "① rented_bike_count",
+      "1",
+      "(1)",
+      "1번",
+      "rented_bike_count"
+    ],
+    "explanation": "시간당 대여 건수를 출력값으로 지정합니다. 기온과 시간대 등은 예측에 사용할 입력입니다."
+  },
+  "3": {
+    "answer": "3,556건",
+    "accepted": [
+      "3,556건"
+    ],
+    "numericAnswer": 3556,
+    "explanation": "rented_bike_count의 최댓값(Max)은 3,556입니다."
+  },
+  "4": {
+    "answer": "295행",
+    "accepted": [
+      "295행"
+    ],
+    "numericAnswer": 295,
+    "explanation": "functioning_day의 값별 빈도에서 No는 295행, Yes는 8,465행입니다. 비운영 295행의 대여량 0도 분석에 포함됩니다."
+  },
+  "5": {
+    "answer": "④ temperature_c",
+    "accepted": [
+      "④ temperature_c",
+      "4",
+      "(4)",
+      "4번",
+      "temperature_c"
+    ],
+    "explanation": "대여 건수와의 상관계수는 기온 0.5386, 일사량 0.2618, 풍속 0.1211, 습도 -0.1998입니다."
+  },
+  "6": {
+    "answer": "② Summer",
+    "accepted": [
+      "② Summer",
+      "2",
+      "(2)",
+      "2번",
+      "Summer"
+    ],
+    "explanation": "계절별 중앙값은 Spring 583, Summer 905.5, Autumn 763.5, Winter 203입니다."
+  },
+  "7": {
+    "answer": "284.5건",
+    "accepted": [
+      "284.5건"
+    ],
+    "numericAnswer": 284.5,
+    "explanation": "No Holiday의 중앙값은 524.5, Holiday의 중앙값은 240입니다. 차이는 284.5건입니다."
+  },
+  "8": {
+    "answer": "③ 18시",
+    "accepted": [
+      "③ 18시",
+      "3",
+      "(3)",
+      "3번",
+      "18시"
+    ],
+    "explanation": "운영 여부에 관계없이 같은 hour끼리 묶어 비교합니다. 각 중앙값은 08시 728건, 12시 709건, 18시 1,548건, 23시 656건입니다."
+  },
+  "9": {
+    "answer": "858건",
+    "accepted": [
+      "858건"
+    ],
+    "numericAnswer": 858,
+    "explanation": "rainfall_mm ≥ 5인 71행 가운데 rented_bike_count의 최대값을 확인하면 858건입니다."
+  },
+  "10": {
+    "answer": "0.58",
+    "accepted": [
+      "0.58"
+    ],
+    "numericAnswer": 0.58,
+    "explanation": "AIDU 기술통계에서 humidity_pct_MS의 중앙값은 0.58입니다. 반올림 전 계산은 (57 - 0) ÷ (98 - 0)입니다."
+  },
+  "11": {
+    "answer": "③ Random Forest Regressor",
+    "accepted": [
+      "3",
+      "(3)",
+      "③",
+      "Random Forest Regressor"
+    ],
+    "explanation": "AIDU 실습에서 세 모델의 교차검증 평균 MAE를 비교합니다."
+  }
+}

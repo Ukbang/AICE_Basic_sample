@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>[문제 분류#1] [숙박] 호텔 예약 취소 예측</title>
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
-  <link rel="stylesheet" href="../assets/set04-quiz.css?v=9">
+  <link rel="stylesheet" href="../assets/set04-quiz.css?v=10">
 </head>
 <body>
   <main class="app">
@@ -100,15 +100,6 @@
         "분류모형",
         "군집모형",
         "시계열모형"
-      ],
-      "answer": "② 분류모형",
-      "explanation": "예측할 값은 취소와 미취소의 두 범주입니다.",
-      "accepted": [
-        "② 분류모형",
-        "2",
-        "(2)",
-        "2번",
-        "분류모형"
       ]
     },
     {
@@ -119,38 +110,17 @@
         "lead_time",
         "hotel",
         "is_canceled"
-      ],
-      "answer": "④ is_canceled",
-      "explanation": "현재 예약의 결과가 목표입니다. previous_cancellations는 과거 취소 건수입니다.",
-      "accepted": [
-        "④ is_canceled",
-        "4",
-        "(4)",
-        "4번",
-        "is_canceled"
       ]
     },
     {
       "number": 3,
       "text": "country_code의 결측치 개수를 쓰시오.",
-      "choices": [],
-      "answer": "61개",
-      "explanation": "country_code에 값이 있는 행은 11,939개입니다. 전체 12,000개에서 빼면 61개입니다.",
-      "accepted": [
-        "61개"
-      ],
-      "numericAnswer": 61.0
+      "choices": []
     },
     {
       "number": 4,
       "text": "lead_time의 중앙값을 쓰시오.",
-      "choices": [],
-      "answer": "70일",
-      "explanation": "lead_time의 50번째 백분위수(Median)를 확인합니다. 평균은 약 104.84일입니다.",
-      "accepted": [
-        "70일"
-      ],
-      "numericAnswer": 70.0
+      "choices": []
     },
     {
       "number": 5,
@@ -160,38 +130,17 @@
         "stays_in_week_nights",
         "previous_cancellations",
         "stays_in_weekend_nights"
-      ],
-      "answer": "② stays_in_week_nights",
-      "explanation": "lead_time과의 상관계수는 주중 숙박 일수 0.1749, 성인 수 0.0987, 이전 취소 건수 0.0893, 주말 숙박 일수 0.0879입니다.",
-      "accepted": [
-        "② stays_in_week_nights",
-        "2",
-        "(2)",
-        "2번",
-        "stays_in_week_nights"
       ]
     },
     {
       "number": 6,
       "text": "City Hotel의 예약 중 취소된 예약은 몇 건인지 쓰시오.",
-      "choices": [],
-      "answer": "3,368건",
-      "explanation": "hotel로 그룹을 나누고 is_canceled별 빈도를 표시합니다. City Hotel의 취소는 3,368건, 미취소는 4,557건입니다.",
-      "accepted": [
-        "3,368건"
-      ],
-      "numericAnswer": 3368.0
+      "choices": []
     },
     {
       "number": 7,
       "text": "취소 여부별로 lead_time을 시각화하고, Canceled 그룹의 중앙값을 쓰시오.",
-      "choices": [],
-      "answer": "113일",
-      "explanation": "박스 안의 중앙값 선을 확인합니다. Canceled의 중앙값은 113일, Not_Canceled는 45일입니다.",
-      "accepted": [
-        "113일"
-      ],
-      "numericAnswer": 113.0
+      "choices": []
     },
     {
       "number": 8,
@@ -201,43 +150,21 @@
         "1일",
         "2일",
         "3일"
-      ],
-      "answer": "① 0일",
-      "explanation": "0일은 5,209건, 1일은 3,061건, 2일은 3,368건, 3일은 121건입니다. 값 하나를 막대 하나로 비교합니다.",
-      "accepted": [
-        "① 0일",
-        "1",
-        "(1)",
-        "1번",
-        "0일",
-        "0"
       ]
     },
     {
       "number": 9,
       "text": "예약 경로가 Online TA이고 보증금 유형이 No Deposit인 예약은 몇 건인지 쓰시오.",
-      "choices": [],
-      "answer": "5,634건",
-      "explanation": "Online TA에서 보증금 없음 5,634건, Non Refund 3건, Refundable 2건입니다. 세 막대의 합은 5,639건입니다.",
-      "accepted": [
-        "5,634건"
-      ],
-      "numericAnswer": 5634.0
+      "choices": []
     },
     {
       "number": 10,
       "text": "country_code의 결측치를 최빈값으로 대체하고 가공 데이터를 저장하시오. 변환된 컬럼에서 최빈값에 해당하는 예약 건수를 쓰시오.",
-      "choices": [],
-      "answer": "4,921건",
-      "explanation": "원본 country_code의 최빈값은 PRT(4,860건)입니다. 결측치 61건을 모두 PRT로 채우면 4,921건이 되며, 변환 컬럼에 결측치가 남지 않습니다.",
-      "accepted": [
-        "4,921건"
-      ],
-      "numericAnswer": 4921.0
+      "choices": []
     },
     {
       "number": 11,
-      "text": "세 머신러닝 모델을 학습하시오. 기준 실행 결과에서 평균 Accuracy가 가장 높은 모델을 고르시오.\n\n모델: Logistic Regression, Decision Tree, Random Forest\n학습 데이터 비율: 70% · 교차 검증: stratifiedkfold 10\n그 외 설정은 기본값을 사용하시오.",
+      "text": "세 머신러닝 모델을 학습하시오. 교차검증 결과에서 평균 Accuracy가 가장 높은 모델을 고르시오.\n\n모델: Logistic Regression, Decision Tree, Random Forest\n학습 데이터 비율: 70% · 교차 검증: stratifiedkfold 10\n그 외 설정은 기본값을 사용하시오.",
       "choices": [
         "Logistic Regression",
         "Decision Tree",
@@ -256,35 +183,11 @@
           "Input",
           "10번에서 변환한 컬럼의 원본을 제외한 모든 독립변수"
         ]
-      ],
-      "accepted": [
-        "3",
-        "(3)",
-        "③",
-        "Random Forest",
-        "③ Random Forest"
-      ],
-      "answer": "③ Random Forest",
-      "explanation": "기준 실행에서 Random Forest의 평균 Accuracy는 0.8114입니다. 세 모델 중 가장 높은 값입니다.",
-      "referenceLabel": "모델별 평균 Accuracy",
-      "reference": [
-        [
-          "Logistic Regression",
-          "0.7945"
-        ],
-        [
-          "Decision Tree",
-          "0.7764"
-        ],
-        [
-          "Random Forest",
-          "0.8114"
-        ]
       ]
     },
     {
       "number": 12,
-      "text": "다음 설정으로 딥러닝 모델을 학습하고 저장하시오. 기준 실행 결과의 테스트 Accuracy를 소수점 넷째 자리까지 쓰시오.\n\n출력 활성함수: softmax · FC 활성함수: relu\nFC 레이어 수: 1 · 크기: 256 · 드롭아웃: 0\nEpochs: 20 · Batch Size: 256\n범주형 입력의 인코더: sparse\n그 외 설정은 기본값을 사용하시오.",
+      "text": "다음 설정으로 딥러닝 모델을 학습하고 저장하시오. 학습 결과의 테스트 Accuracy를 소수점 넷째 자리까지 쓰시오.\n\n출력 활성함수: softmax · FC 활성함수: relu\nFC 레이어 수: 1 · 크기: 256 · 드롭아웃: 0\nEpochs: 20 · Batch Size: 256\n범주형 입력의 인코더: sparse\n그 외 설정은 기본값을 사용하시오.",
       "choices": [],
       "table": [
         [
@@ -299,93 +202,21 @@
           "Input",
           "10번에서 변환한 컬럼의 원본을 제외한 모든 독립변수"
         ]
-      ],
-      "accepted": [],
-      "answer": "0.8186",
-      "explanation": "테스트 데이터로 평가한 Accuracy는 0.8186입니다. 학습 데이터에서 구한 지표와 구별합니다.",
-      "numericAnswer": 0.8186,
-      "answerUnit": "",
-      "referenceLabel": "평가 지표",
-      "reference": [
-        [
-          "학습 Accuracy",
-          "0.8285"
-        ],
-        [
-          "테스트 Loss",
-          "0.4120"
-        ],
-        [
-          "테스트 Accuracy",
-          "0.8186"
-        ]
       ]
     },
     {
       "number": 13,
-      "text": "12번에서 저장한 모델의 변수 중요도를 확인하시오. 기준 실행 결과에서 is_canceled 예측에 영향을 주는 상위 5개 변수에 포함되지 않는 것을 고르시오.",
+      "text": "12번에서 저장한 모델에서 예약 취소(Canceled) 예측에 영향을 주는 상위 3개 변수에 포함되지 않는 것을 고르시오.",
       "choices": [
         "country_code_IM",
         "adults",
         "deposit_type",
-        "market_segment"
-      ],
-      "accepted": [
-        "2",
-        "(2)",
-        "②",
-        "adults",
-        "② adults"
-      ],
-      "answer": "② adults",
-      "explanation": "기준 실행에서 중요도 상위 5개는 deposit_type, market_segment, country_code_IM, lead_time, total_of_special_requests입니다. adults는 이 순위에 포함되지 않습니다.",
-      "referenceLabel": "입력 변수별 중요도",
-      "reference": [
-        [
-          "adults",
-          "0.0057"
-        ],
-        [
-          "country_code_IM",
-          "0.2064"
-        ],
-        [
-          "deposit_type",
-          "0.3110"
-        ],
-        [
-          "hotel",
-          "0.0069"
-        ],
-        [
-          "lead_time",
-          "0.0677"
-        ],
-        [
-          "market_segment",
-          "0.2504"
-        ],
-        [
-          "previous_cancellations",
-          "0.0288"
-        ],
-        [
-          "stays_in_week_nights",
-          "0.0065"
-        ],
-        [
-          "stays_in_weekend_nights",
-          "0.0072"
-        ],
-        [
-          "total_of_special_requests",
-          "0.0528"
-        ]
+        "previous_cancellations"
       ]
     },
     {
       "number": 14,
-      "text": "12번에서 저장한 모델과 아래 입력값으로 시뮬레이션하시오. 기준 실행 결과에서 is_canceled의 예측 범주를 고르시오.",
+      "text": "12번에서 저장한 모델과 아래 입력값으로 시뮬레이션하시오. is_canceled의 예측 범주를 고르시오.",
       "choices": [
         "Not_Canceled",
         "Canceled"
@@ -431,55 +262,16 @@
           "total_of_special_requests",
           "0"
         ]
-      ],
-      "accepted": [
-        "2",
-        "(2)",
-        "②",
-        "Canceled",
-        "② Canceled"
-      ],
-      "answer": "② Canceled",
-      "explanation": "기준 실행에서 Canceled의 예측 확률은 0.9999입니다. 확률이 큰 범주를 선택합니다.",
-      "referenceLabel": "범주별 예측 확률",
-      "reference": [
-        [
-          "Not_Canceled",
-          "0.0001"
-        ],
-        [
-          "Canceled",
-          "0.9999"
-        ]
       ]
     },
     {
       "number": 15,
-      "text": "12번 모델의 드롭아웃만 0.2로 변경해 다시 학습하시오. 기준 실행 결과의 테스트 Accuracy를 소수점 넷째 자리까지 쓰시오.",
-      "choices": [],
-      "accepted": [],
-      "answer": "0.8156",
-      "explanation": "드롭아웃만 0.2로 변경한 기준 실행의 테스트 Accuracy는 0.8156입니다.",
-      "numericAnswer": 0.8156,
-      "answerUnit": "",
-      "referenceLabel": "재학습 평가 지표",
-      "reference": [
-        [
-          "학습 Accuracy",
-          "0.8293"
-        ],
-        [
-          "테스트 Loss",
-          "0.4152"
-        ],
-        [
-          "테스트 Accuracy",
-          "0.8156"
-        ]
-      ]
+      "text": "12번 모델의 드롭아웃만 0.2로 변경해 다시 학습하시오. 학습 결과의 테스트 Accuracy를 소수점 넷째 자리까지 쓰시오.",
+      "choices": []
     }
-  ]
+  ],
+  "answerKey": "../assets/grading/classification_1.json"
 }</script>
-  <script src="../assets/set04-quiz.js?v=10" defer></script>
+  <script src="../assets/set04-quiz.js?v=11" defer></script>
 </body>
 </html>
