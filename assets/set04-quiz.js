@@ -1,6 +1,5 @@
     const data = JSON.parse(document.querySelector("#quiz-data").textContent);
     const state = { current: 0, results: {}, graded: false };
-    const automaticQuestions = data.questions.filter((question) => !question.manual);
     const page = document.querySelector("#page");
     const questionNav = document.querySelector("#questionNav");
     const positionLabel = document.querySelector("#positionLabel");
@@ -48,7 +47,7 @@
         button.textContent = question.number;
         const result = state.results[question.number];
         let statusClass = "";
-        if (state.graded && !question.manual) statusClass = isQuestionCorrect(question) ? "correct" : "wrong";
+        if (state.graded) statusClass = isQuestionCorrect(question) ? "correct" : "wrong";
         else if (result && result.value.trim()) statusClass = "answered";
         button.className = [state.current === index + 1 ? "active" : "", statusClass].join(" ").trim();
         button.disabled = locked;
@@ -100,9 +99,14 @@
         <h2>문항 ${question.number}</h2>
         <div class="question-text">${escapeHtml(question.text)}</div>
         ${question.table ? tableMarkup(question.table) : ""}
-        ${question.choices.length ? `<div class="choices">${question.choices.map((choice, index) => `<div class="choice">(${index + 1}) ${escapeHtml(choice)}</div>`).join("")}</div>` : ""}
-        <form class="answer-panel" id="answerForm">
-          <input id="answerInput" autocomplete="off" aria-label="답안" placeholder="답안 입력" value="${saved ? escapeHtml(saved.value) : ""}">
+        ${question.reference ? `<section class="reference-output" aria-labelledby="reference-output-title">
+          <h3 id="reference-output-title">채점 기준 실행 결과</h3>
+          <p>실습 CSV로 별도 산출한 결과입니다. 답안은 아래 값을 기준으로 제출하세요.</p>
+          ${tableMarkup(question.reference, [question.referenceLabel, "결과"])}</section>` : ""}
+        <form class="answer-panel${question.choices.length ? " with-choices" : ""}" id="answerForm">
+          ${question.choices.length ? `<div class="choices" role="radiogroup" aria-label="보기">
+            ${question.choices.map((choice, index) => `<label class="choice"><input type="radio" name="answer" value="${index + 1}"${saved?.value === String(index + 1) ? " checked" : ""}><span>(${index + 1}) ${escapeHtml(choice)}</span></label>`).join("")}</div>`
+            : `<input type="text" name="answer" autocomplete="off" aria-label="답안" placeholder="답안 입력" value="${saved ? escapeHtml(saved.value) : ""}">`}
           <button class="primary" type="submit">저장</button>
         </form>
         <section class="feedback ${saved ? "show" : ""}" id="feedback">${saved ? feedbackMarkup(saved.value) : ""}</section>
@@ -111,19 +115,24 @@
           <button class="${isLast ? "primary" : "secondary"}" type="button" id="nextButton">${isLast ? "채점하기" : "다음 문항"}</button>
         </div>
       `;
-      document.querySelector("#answerForm").addEventListener("submit", (event) => {
+      const answerForm = document.querySelector("#answerForm");
+      function saveCurrentAnswer() {
+        const value = answerForm.elements.answer.value;
+        state.results[question.number] = { value };
+        return value;
+      }
+      answerForm.addEventListener("submit", (event) => {
         event.preventDefault();
-        const input = document.querySelector("#answerInput");
-        state.results[question.number] = { value: input.value };
+        const value = saveCurrentAnswer();
         state.graded = false;
         document.querySelector("#feedback").className = "feedback show";
-        document.querySelector("#feedback").innerHTML = feedbackMarkup(input.value);
+        document.querySelector("#feedback").innerHTML = feedbackMarkup(value);
         updateProgress();
         renderNav();
       });
       document.querySelector("#prevButton").addEventListener("click", () => { state.current = Math.max(0, state.current - 1); render(); });
       document.querySelector("#nextButton").addEventListener("click", () => {
-        state.results[question.number] = { value: document.querySelector("#answerInput").value };
+        saveCurrentAnswer();
         if (isLast) { state.graded = true; state.current = "results"; }
         else { state.current = state.current + 1; }
         render();
@@ -138,13 +147,8 @@
     function renderResults() {
       positionLabel.textContent = "채점 결과";
       stateMeta.textContent = "채점 결과";
-      const total = automaticQuestions.length;
-      const usesCriteria = data.aiduVerified === false;
-      const manualLabel = usesCriteria ? "AIDU 채점 기준" : "AIDU 결과 비교";
-      const manualInstructions = usesCriteria
-        ? "11~15번은 각 문항에서 AIDU 실습 채점 기준을 확인하세요."
-        : "11~15번은 각 문항의 AIDU 실행 예시를 열어 확인하세요.";
-      const correctCount = automaticQuestions.filter(isQuestionCorrect).length;
+      const total = data.questions.length;
+      const correctCount = data.questions.filter(isQuestionCorrect).length;
       const score = Math.round((correctCount / total) * 100);
       const circumference = 2 * Math.PI * 52;
       const dash = (score / 100) * circumference;
@@ -159,29 +163,28 @@
             <div class="donut-center"><div class="num">${score}<span>점</span></div></div>
           </div>
           <div class="score-info">
-            <div class="score-badge">자동 채점 · 1~10번</div>
+            <div class="score-badge">자동 채점 · 전체 ${total}문항</div>
             <div class="score-sub">${total}문제 중 ${correctCount}문제 정답</div>
-            <div class="score-sub">${manualInstructions}</div>
           </div>
         </div>
         <div class="result-list">
           ${data.questions.map((question) => {
             const saved = state.results[question.number];
-            const correct = !question.manual && isQuestionCorrect(question);
+            const correct = isQuestionCorrect(question);
             const answered = saved && saved.value.trim().length > 0;
-            const status = question.manual ? manualLabel : correct ? "정답" : "오답";
+            const selected = question.choices[Number(saved?.value) - 1];
+            const submitted = selected ? `(${saved.value}) ${selected}` : saved?.value;
             return `
-              <button type="button" aria-expanded="false" class="result-card ${question.manual ? "manual" : correct ? "correct" : "wrong"}">
+              <button type="button" aria-expanded="false" class="result-card ${correct ? "correct" : "wrong"}">
                 <div class="result-card-head">
                   <span class="result-card-num">문제 ${question.number}</span>
-                  <span class="result-card-status">${status}</span>
+                  <span class="result-card-status">${correct ? "정답" : "오답"}</span>
                   <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg>
                 </div>
                 <div class="result-card-q">${escapeHtml(question.text)}</div>
                 <div class="result-detail-wrap"><div class="result-detail-inner">
-                  <div class="answer-line">내 답변: ${answered ? escapeHtml(saved.value) : "(입력하지 않음)"}</div>
-                  ${question.manual ? "" : `<div class="answer-line">정답 ${escapeHtml(question.answer)}</div>`}
-                  ${question.example ? `<div class="answer-line">AIDU 실행 예시 · ${escapeHtml(question.example)}</div>` : ""}
+                  <div class="answer-line">내 답변: ${answered ? escapeHtml(submitted) : "(입력하지 않음)"}</div>
+                  <div class="answer-line">정답 ${escapeHtml(question.answer)}</div>
                   <div class="explanation">${escapeHtml(question.explanation)}</div>
                 </div></div>
               </button>
@@ -197,8 +200,8 @@
     function updateProgress() {
       const answered = Object.values(state.results).filter((result) => result.value.trim().length > 0).length;
       if (state.graded) {
-        const correct = automaticQuestions.filter(isQuestionCorrect).length;
-        scoreLabel.textContent = `${correct} / ${automaticQuestions.length}`;
+        const correct = data.questions.filter(isQuestionCorrect).length;
+        scoreLabel.textContent = `${correct} / ${data.questions.length}`;
       } else {
         scoreLabel.textContent = `${answered} / ${data.questions.length}`;
       }

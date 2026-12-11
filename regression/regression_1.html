@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>[문제 회귀#1] [교통] 서울 따릉이 대여량 예측</title>
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
-  <link rel="stylesheet" href="../assets/set04-quiz.css?v=8">
+  <link rel="stylesheet" href="../assets/set04-quiz.css?v=9">
 </head>
 <body>
   <main class="app">
@@ -267,9 +267,12 @@
     },
     {
       "number": 11,
-      "text": "세 머신러닝 모델을 학습하고, 평균 MAE가 가장 낮은 모델의 이름과 평균값을 쓰시오.\n\n모델: Linear Regression, Decision Tree Regressor, Random Forest Regressor\n학습 데이터 비율: 70% · 교차 검증: kfold 10\n그 외 설정은 기본값을 사용하시오.",
-      "choices": [],
-      "manual": true,
+      "text": "세 머신러닝 모델을 학습하시오. 기준 실행 결과에서 평균 MAE가 가장 낮은 모델을 고르시오.\n\n모델: Linear Regression, Decision Tree Regressor, Random Forest Regressor\n학습 데이터 비율: 70% · 교차 검증: kfold 10\n그 외 설정은 기본값을 사용하시오.",
+      "choices": [
+        "Linear Regression",
+        "Decision Tree Regressor",
+        "Random Forest Regressor"
+      ],
       "table": [
         [
           "작업 데이터",
@@ -284,15 +287,35 @@
           "10번에서 변환한 컬럼의 원본과 날짜(date)을 제외한 모든 독립변수"
         ]
       ],
-      "accepted": [],
-      "answer": "",
-      "explanation": "AIDU 평균 MAE는 Random Forest Regressor 144.6450, Decision Tree Regressor 190.1138, Linear Regression 324.2214였습니다. 가장 낮은 모델은 Random Forest Regressor입니다. 학습 비율은 70%, 교차 검증은 kfold 10이었습니다."
+      "accepted": [
+        "3",
+        "(3)",
+        "③",
+        "Random Forest Regressor",
+        "③ Random Forest Regressor"
+      ],
+      "answer": "③ Random Forest Regressor",
+      "explanation": "기준 실행에서 Random Forest Regressor의 평균 MAE는 144.4023입니다. 세 모델 중 가장 낮은 값입니다.",
+      "referenceLabel": "모델별 평균 MAE",
+      "reference": [
+        [
+          "Linear Regression",
+          "323.3916"
+        ],
+        [
+          "Decision Tree Regressor",
+          "189.6105"
+        ],
+        [
+          "Random Forest Regressor",
+          "144.4023"
+        ]
+      ]
     },
     {
       "number": 12,
-      "text": "딥러닝 모델을 학습해 테스트 MSE를 소수점 넷째 자리까지 쓰고, 모델을 저장하시오.\n\n출력 활성함수: relu · FC 활성함수: relu\nFC 레이어 수: 1 · 크기: 128 · 드롭아웃: 0\nEpochs: 20 · Batch Size: 64\n범주형 입력의 인코더: sparse\n그 외 설정은 기본값을 사용하시오.",
+      "text": "다음 설정으로 딥러닝 모델을 학습하고 저장하시오. 기준 실행 결과의 테스트 MSE를 소수점 넷째 자리까지 쓰시오.\n\n출력 활성함수: relu · FC 활성함수: relu\nFC 레이어 수: 1 · 크기: 128 · 드롭아웃: 0\nEpochs: 20 · Batch Size: 64\n범주형 입력의 인코더: sparse\n그 외 설정은 기본값을 사용하시오.",
       "choices": [],
-      "manual": true,
       "table": [
         [
           "작업 데이터",
@@ -308,23 +331,96 @@
         ]
       ],
       "accepted": [],
-      "answer": "",
-      "explanation": "기준 모델 seoul_bike_04_dl_128의 테스트 MSE는 0.5271이었습니다. 학습 로그의 mean_squared_error를 읽습니다. 딥러닝 로그의 MSE는 AIDU에서 표준화한 대여량을 기준으로 계산됩니다."
+      "answer": "108350.1488",
+      "explanation": "테스트 데이터로 평가한 MSE는 108350.1488입니다. 학습 데이터에서 구한 지표와 구별합니다.",
+      "numericAnswer": 108350.1488,
+      "answerUnit": "",
+      "referenceLabel": "평가 지표",
+      "reference": [
+        [
+          "학습 MSE",
+          "93885.1309"
+        ],
+        [
+          "테스트 MAE",
+          "219.3319"
+        ],
+        [
+          "테스트 MSE",
+          "108350.1488"
+        ]
+      ]
     },
     {
       "number": 13,
-      "text": "12번에서 저장한 모델에서 시간당 대여 건수 예측에 영향이 큰 변수 3개를 순서대로 쓰시오.",
-      "choices": [],
-      "manual": true,
-      "accepted": [],
-      "answer": "",
-      "explanation": "출력 변수 rented_bike_count의 상위 3개는 visibility_10m(0.8409), hour(0.8160), solar_radiation_mj_m2(0.6240) 순이었습니다. 사용한 모델은 12번에 저장한 기준 모델입니다."
+      "text": "12번에서 저장한 모델의 변수 중요도를 확인하시오. 기준 실행 결과에서 rented_bike_count 예측에 영향을 주는 상위 5개 변수에 포함되지 않는 것을 고르시오.",
+      "choices": [
+        "hour",
+        "season",
+        "holiday",
+        "temperature_c"
+      ],
+      "accepted": [
+        "3",
+        "(3)",
+        "③",
+        "holiday",
+        "③ holiday"
+      ],
+      "answer": "③ holiday",
+      "explanation": "기준 실행에서 중요도 상위 5개는 season, temperature_c, hour, humidity_pct_MS, functioning_day입니다. holiday는 이 순위에 포함되지 않습니다.",
+      "referenceLabel": "입력 변수별 중요도",
+      "reference": [
+        [
+          "functioning_day",
+          "59675.4124"
+        ],
+        [
+          "holiday",
+          "2201.8418"
+        ],
+        [
+          "hour",
+          "161461.1960"
+        ],
+        [
+          "humidity_pct_MS",
+          "62640.1707"
+        ],
+        [
+          "rainfall_mm",
+          "25245.1844"
+        ],
+        [
+          "season",
+          "229465.6740"
+        ],
+        [
+          "snowfall_cm",
+          "3353.3436"
+        ],
+        [
+          "solar_radiation_mj_m2",
+          "33790.1615"
+        ],
+        [
+          "temperature_c",
+          "186614.6655"
+        ],
+        [
+          "visibility_10m",
+          "9792.4100"
+        ],
+        [
+          "wind_speed_mps",
+          "8246.5241"
+        ]
+      ]
     },
     {
       "number": 14,
-      "text": "12번에서 저장한 모델과 아래 입력값을 사용해 시간당 대여 건수 예측값을 반올림하여 정수로 쓰시오.",
+      "text": "12번에서 저장한 모델과 아래 입력값으로 시뮬레이션하시오. 기준 실행 결과에서 rented_bike_count의 예측값을 반올림하여 정수로 쓰시오.",
       "choices": [],
-      "manual": true,
       "table": [
         [
           "hour",
@@ -372,20 +468,45 @@
         ]
       ],
       "accepted": [],
-      "answer": "",
-      "explanation": "11개 입력 조건의 rented_bike_count_predictions는 1893.911255이었습니다. 반올림한 답은 1,894건입니다."
+      "answer": "2080 건",
+      "explanation": "기준 실행의 예측값 2079.817891 건을 문항에서 요구한 자리까지 반올림하면 2080 건입니다.",
+      "numericAnswer": 2080.0,
+      "answerUnit": "건",
+      "referenceLabel": "시뮬레이션 결과",
+      "reference": [
+        [
+          "rented_bike_count 예측값",
+          "2079.817891 건"
+        ]
+      ]
     },
     {
       "number": 15,
-      "text": "12번 모델의 드롭아웃만 0.2로 변경해 다시 학습하시오. 테스트 MSE를 소수점 넷째 자리까지 쓰고, 12번과 비교해 감소·증가·동일 중 하나를 쓰시오.",
+      "text": "12번 모델의 드롭아웃만 0.2로 변경해 다시 학습하시오. 기준 실행 결과의 테스트 MSE를 소수점 넷째 자리까지 쓰시오.",
       "choices": [],
-      "manual": true,
       "accepted": [],
-      "answer": "",
-      "explanation": "드롭아웃만 0.2로 바꾸었을 때 테스트 MSE는 0.5259였습니다. 이 실행에서는 기준 0.5271보다 감소했습니다."
+      "answer": "124415.5458",
+      "explanation": "드롭아웃만 0.2로 변경한 기준 실행의 테스트 MSE는 124415.5458입니다.",
+      "numericAnswer": 124415.5458,
+      "answerUnit": "",
+      "referenceLabel": "재학습 평가 지표",
+      "reference": [
+        [
+          "학습 MSE",
+          "113390.4068"
+        ],
+        [
+          "테스트 MAE",
+          "242.3087"
+        ],
+        [
+          "테스트 MSE",
+          "124415.5458"
+        ]
+      ]
     }
   ]
 }</script>
-  <script src="../assets/set04-quiz.js?v=9" defer></script>
+  <script src="../assets/set04-quiz.js?v=10" defer></script>
 </body>
 </html>

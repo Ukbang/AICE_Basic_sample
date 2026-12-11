@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>[문제 분류#1] [숙박] 호텔 예약 취소 예측</title>
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
-  <link rel="stylesheet" href="../assets/set04-quiz.css?v=8">
+  <link rel="stylesheet" href="../assets/set04-quiz.css?v=9">
 </head>
 <body>
   <main class="app">
@@ -247,9 +247,12 @@
     },
     {
       "number": 11,
-      "text": "세 머신러닝 모델을 학습하고, 평균 Accuracy가 가장 높은 모델의 이름과 평균값을 쓰시오.\n\n모델: Logistic Regression, Decision Tree, Random Forest\n학습 데이터 비율: 70% · 교차 검증: stratifiedkfold 10\n그 외 설정은 기본값을 사용하시오.",
-      "choices": [],
-      "manual": true,
+      "text": "세 머신러닝 모델을 학습하시오. 기준 실행 결과에서 평균 Accuracy가 가장 높은 모델을 고르시오.\n\n모델: Logistic Regression, Decision Tree, Random Forest\n학습 데이터 비율: 70% · 교차 검증: stratifiedkfold 10\n그 외 설정은 기본값을 사용하시오.",
+      "choices": [
+        "Logistic Regression",
+        "Decision Tree",
+        "Random Forest"
+      ],
       "table": [
         [
           "작업 데이터",
@@ -264,15 +267,35 @@
           "10번에서 변환한 컬럼의 원본을 제외한 모든 독립변수"
         ]
       ],
-      "accepted": [],
-      "answer": "",
-      "explanation": "AIDU 평균 Accuracy는 Random Forest 0.8151, Logistic Regression 0.8058, Decision Tree 0.7772였습니다. 가장 높은 모델은 Random Forest입니다. 학습 비율은 70%, 교차 검증은 stratifiedkfold 10이었습니다."
+      "accepted": [
+        "3",
+        "(3)",
+        "③",
+        "Random Forest",
+        "③ Random Forest"
+      ],
+      "answer": "③ Random Forest",
+      "explanation": "기준 실행에서 Random Forest의 평균 Accuracy는 0.8114입니다. 세 모델 중 가장 높은 값입니다.",
+      "referenceLabel": "모델별 평균 Accuracy",
+      "reference": [
+        [
+          "Logistic Regression",
+          "0.7945"
+        ],
+        [
+          "Decision Tree",
+          "0.7764"
+        ],
+        [
+          "Random Forest",
+          "0.8114"
+        ]
+      ]
     },
     {
       "number": 12,
-      "text": "딥러닝 모델을 학습해 테스트 Accuracy를 소수점 넷째 자리까지 쓰고, 모델을 저장하시오.\n\n출력 활성함수: softmax · FC 활성함수: relu\nFC 레이어 수: 1 · 크기: 256 · 드롭아웃: 0\nEpochs: 20 · Batch Size: 256\n범주형 입력의 인코더: sparse\n그 외 설정은 기본값을 사용하시오.",
+      "text": "다음 설정으로 딥러닝 모델을 학습하고 저장하시오. 기준 실행 결과의 테스트 Accuracy를 소수점 넷째 자리까지 쓰시오.\n\n출력 활성함수: softmax · FC 활성함수: relu\nFC 레이어 수: 1 · 크기: 256 · 드롭아웃: 0\nEpochs: 20 · Batch Size: 256\n범주형 입력의 인코더: sparse\n그 외 설정은 기본값을 사용하시오.",
       "choices": [],
-      "manual": true,
       "table": [
         [
           "작업 데이터",
@@ -288,23 +311,95 @@
         ]
       ],
       "accepted": [],
-      "answer": "",
-      "explanation": "기준 모델 hotel_cancel_04_dl의 테스트 Accuracy는 0.8148이었습니다. is_canceled에 classifier와 softmax를 지정하고, 네 범주형 입력을 sparse로 설정했습니다."
+      "answer": "0.8186",
+      "explanation": "테스트 데이터로 평가한 Accuracy는 0.8186입니다. 학습 데이터에서 구한 지표와 구별합니다.",
+      "numericAnswer": 0.8186,
+      "answerUnit": "",
+      "referenceLabel": "평가 지표",
+      "reference": [
+        [
+          "학습 Accuracy",
+          "0.8285"
+        ],
+        [
+          "테스트 Loss",
+          "0.4120"
+        ],
+        [
+          "테스트 Accuracy",
+          "0.8186"
+        ]
+      ]
     },
     {
       "number": 13,
-      "text": "12번에서 저장한 모델에서 취소(Canceled) 예측에 영향이 큰 변수 3개를 순서대로 쓰시오.",
-      "choices": [],
-      "manual": true,
-      "accepted": [],
-      "answer": "",
-      "explanation": "출력 변수 is_canceled_Canceled의 상위 3개는 deposit_type(0.8660), adults(0.8194), previous_cancellations(0.7191) 순이었습니다. 사용한 모델은 12번에 저장한 기준 모델입니다."
+      "text": "12번에서 저장한 모델의 변수 중요도를 확인하시오. 기준 실행 결과에서 is_canceled 예측에 영향을 주는 상위 5개 변수에 포함되지 않는 것을 고르시오.",
+      "choices": [
+        "country_code_IM",
+        "adults",
+        "deposit_type",
+        "market_segment"
+      ],
+      "accepted": [
+        "2",
+        "(2)",
+        "②",
+        "adults",
+        "② adults"
+      ],
+      "answer": "② adults",
+      "explanation": "기준 실행에서 중요도 상위 5개는 deposit_type, market_segment, country_code_IM, lead_time, total_of_special_requests입니다. adults는 이 순위에 포함되지 않습니다.",
+      "referenceLabel": "입력 변수별 중요도",
+      "reference": [
+        [
+          "adults",
+          "0.0057"
+        ],
+        [
+          "country_code_IM",
+          "0.2064"
+        ],
+        [
+          "deposit_type",
+          "0.3110"
+        ],
+        [
+          "hotel",
+          "0.0069"
+        ],
+        [
+          "lead_time",
+          "0.0677"
+        ],
+        [
+          "market_segment",
+          "0.2504"
+        ],
+        [
+          "previous_cancellations",
+          "0.0288"
+        ],
+        [
+          "stays_in_week_nights",
+          "0.0065"
+        ],
+        [
+          "stays_in_weekend_nights",
+          "0.0072"
+        ],
+        [
+          "total_of_special_requests",
+          "0.0528"
+        ]
+      ]
     },
     {
       "number": 14,
-      "text": "12번에서 저장한 모델과 아래 입력값을 사용해 예약 취소 여부를 예측하고, 예측 범주를 쓰시오.",
-      "choices": [],
-      "manual": true,
+      "text": "12번에서 저장한 모델과 아래 입력값으로 시뮬레이션하시오. 기준 실행 결과에서 is_canceled의 예측 범주를 고르시오.",
+      "choices": [
+        "Not_Canceled",
+        "Canceled"
+      ],
       "table": [
         [
           "hotel",
@@ -347,21 +442,54 @@
           "0"
         ]
       ],
-      "accepted": [],
-      "answer": "",
-      "explanation": "문제지의 10개 조건을 입력한 예측 범주는 Canceled였습니다. 화면에 표시된 예측 확률은 0.999871이었습니다."
+      "accepted": [
+        "2",
+        "(2)",
+        "②",
+        "Canceled",
+        "② Canceled"
+      ],
+      "answer": "② Canceled",
+      "explanation": "기준 실행에서 Canceled의 예측 확률은 0.9999입니다. 확률이 큰 범주를 선택합니다.",
+      "referenceLabel": "범주별 예측 확률",
+      "reference": [
+        [
+          "Not_Canceled",
+          "0.0001"
+        ],
+        [
+          "Canceled",
+          "0.9999"
+        ]
+      ]
     },
     {
       "number": 15,
-      "text": "12번 모델의 드롭아웃만 0.2로 변경해 다시 학습하시오. 테스트 Accuracy를 소수점 넷째 자리까지 쓰고, 12번과 비교해 상승·하락·동일 중 하나를 쓰시오.",
+      "text": "12번 모델의 드롭아웃만 0.2로 변경해 다시 학습하시오. 기준 실행 결과의 테스트 Accuracy를 소수점 넷째 자리까지 쓰시오.",
       "choices": [],
-      "manual": true,
       "accepted": [],
-      "answer": "",
-      "explanation": "드롭아웃만 0.2로 바꾸었을 때 테스트 Accuracy는 0.8152였습니다. 이 실행에서는 기준 0.8148보다 상승했습니다."
+      "answer": "0.8156",
+      "explanation": "드롭아웃만 0.2로 변경한 기준 실행의 테스트 Accuracy는 0.8156입니다.",
+      "numericAnswer": 0.8156,
+      "answerUnit": "",
+      "referenceLabel": "재학습 평가 지표",
+      "reference": [
+        [
+          "학습 Accuracy",
+          "0.8293"
+        ],
+        [
+          "테스트 Loss",
+          "0.4152"
+        ],
+        [
+          "테스트 Accuracy",
+          "0.8156"
+        ]
+      ]
     }
   ]
 }</script>
-  <script src="../assets/set04-quiz.js?v=9" defer></script>
+  <script src="../assets/set04-quiz.js?v=10" defer></script>
 </body>
 </html>

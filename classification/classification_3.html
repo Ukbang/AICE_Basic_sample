@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>[문제 분류#3] [시설 운영] 센서를 활용한 사무실 사용 여부 분류</title>
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
-  <link rel="stylesheet" href="../assets/set04-quiz.css?v=8">
+  <link rel="stylesheet" href="../assets/set04-quiz.css?v=9">
 </head>
 <body>
   <main class="app">
@@ -241,11 +241,14 @@
       "number": 10
     },
     {
-      "text": "세 머신러닝 모델을 학습하고, 평균 Accuracy가 가장 높은 모델의 이름과 평균값을 소수점 넷째 자리까지 쓰시오.\n\n모델: Logistic Regression, Decision Tree, Random Forest\n학습 데이터 비율: 70% · 교차 검증: stratifiedkfold 10\n그 외 설정은 기본값을 사용하시오.",
-      "choices": [],
-      "manual": true,
-      "answer": "",
-      "explanation": "같은 작업 데이터와 Input·Output 설정을 적용했는지 확인합니다. 비교 화면에서 세 모델의 평균 Accuracy를 확인하고 가장 높은 값을 기록하면 정답입니다. 공동 순위가 있을 때는 AIDU에 표시된 자릿수로 비교해 동률도 인정합니다.",
+      "text": "세 머신러닝 모델을 학습하시오. 기준 실행 결과에서 평균 Accuracy가 가장 높은 모델을 고르시오.\n\n모델: Logistic Regression, Decision Tree, Random Forest\n학습 데이터 비율: 70% · 교차 검증: stratifiedkfold 10\n그 외 설정은 기본값을 사용하시오.",
+      "choices": [
+        "Logistic Regression",
+        "Decision Tree",
+        "Random Forest"
+      ],
+      "answer": "③ Random Forest",
+      "explanation": "기준 실행에서 Random Forest의 평균 Accuracy는 0.9942입니다. 세 모델 중 가장 높은 값입니다.",
       "table": [
         [
           "작업 데이터",
@@ -260,14 +263,35 @@
           "10번에서 변환한 컬럼의 원본과 관측 시각(hour)을 제외한 모든 독립변수"
         ]
       ],
-      "number": 11
+      "number": 11,
+      "accepted": [
+        "3",
+        "(3)",
+        "③",
+        "Random Forest",
+        "③ Random Forest"
+      ],
+      "referenceLabel": "모델별 평균 Accuracy",
+      "reference": [
+        [
+          "Logistic Regression",
+          "0.9865"
+        ],
+        [
+          "Decision Tree",
+          "0.9926"
+        ],
+        [
+          "Random Forest",
+          "0.9942"
+        ]
+      ]
     },
     {
-      "text": "딥러닝 모델을 학습해 테스트 Accuracy를 소수점 넷째 자리까지 쓰고, 모델을 저장하시오.\n\n출력 활성함수: softmax · FC 활성함수: relu\nFC 레이어 수: 1 · 크기: 128 · 드롭아웃: 0\nEpochs: 20 · Batch Size: 64\n그 외 설정은 기본값을 사용하시오.",
+      "text": "다음 설정으로 딥러닝 모델을 학습하고 저장하시오. 기준 실행 결과의 테스트 Accuracy를 소수점 넷째 자리까지 쓰시오.\n\n출력 활성함수: softmax · FC 활성함수: relu\nFC 레이어 수: 1 · 크기: 128 · 드롭아웃: 0\nEpochs: 20 · Batch Size: 64\n그 외 설정은 기본값을 사용하시오.",
       "choices": [],
-      "manual": true,
-      "answer": "",
-      "explanation": "저장된 모델의 설정과 테스트 Accuracy가 학습 화면 및 답안과 일치하는지 확인합니다. 학습 중 지표를 답안으로 기록했는지 테스트 지표를 기록했는지 구분합니다.",
+      "answer": "0.9873",
+      "explanation": "테스트 데이터로 평가한 Accuracy는 0.9873입니다. 학습 데이터에서 구한 지표와 구별합니다.",
       "table": [
         [
           "작업 데이터",
@@ -282,22 +306,76 @@
           "10번에서 변환한 컬럼의 원본과 관측 시각(hour)을 제외한 모든 독립변수"
         ]
       ],
-      "number": 12
+      "number": 12,
+      "accepted": [],
+      "numericAnswer": 0.9873,
+      "answerUnit": "",
+      "referenceLabel": "평가 지표",
+      "reference": [
+        [
+          "학습 Accuracy",
+          "0.9889"
+        ],
+        [
+          "테스트 Loss",
+          "0.0420"
+        ],
+        [
+          "테스트 Accuracy",
+          "0.9873"
+        ]
+      ]
     },
     {
-      "text": "12번에서 저장한 모델에서 사무실 사용 중(Used) 예측에 영향이 큰 변수 3개를 순서대로 쓰시오.",
-      "choices": [],
-      "manual": true,
-      "answer": "",
-      "explanation": "12번에서 저장한 모델을 사용했는지 확인합니다. 지정한 출력에 대해 AIDU가 상위에 표시한 세 입력 컬럼을 확인합니다. 화면에 영향도 동률이 있는 경우 같은 순위의 순서를 바꿔 써도 인정합니다.",
-      "number": 13
+      "text": "12번에서 저장한 모델의 변수 중요도를 확인하시오. 기준 실행 결과에서 occupied 예측에 영향을 주는 상위 3개 변수에 포함되지 않는 것을 고르시오.",
+      "choices": [
+        "humidity_pct",
+        "co2_ppm_MS",
+        "light_lux",
+        "temperature_c"
+      ],
+      "answer": "① humidity_pct",
+      "explanation": "기준 실행에서 중요도 상위 3개는 light_lux, co2_ppm_MS, temperature_c입니다. humidity_pct는 이 순위에 포함되지 않습니다.",
+      "number": 13,
+      "accepted": [
+        "1",
+        "(1)",
+        "①",
+        "humidity_pct",
+        "① humidity_pct"
+      ],
+      "referenceLabel": "입력 변수별 중요도",
+      "reference": [
+        [
+          "co2_ppm_MS",
+          "0.2675"
+        ],
+        [
+          "humidity_pct",
+          "0.0165"
+        ],
+        [
+          "humidity_ratio",
+          "0.0205"
+        ],
+        [
+          "light_lux",
+          "1.0709"
+        ],
+        [
+          "temperature_c",
+          "0.0429"
+        ]
+      ]
     },
     {
-      "text": "12번에서 저장한 모델과 아래 입력값을 사용해 사무실 사용 여부를 예측하고, 예측 범주를 쓰시오.",
-      "choices": [],
-      "manual": true,
-      "answer": "",
-      "explanation": "모델 이름과 입력값이 제시된 조건과 일치하는지 확인합니다. 시뮬레이션 결과의 예측 범주를 그대로 쓰면 정답입니다.",
+      "text": "12번에서 저장한 모델과 아래 입력값으로 시뮬레이션하시오. 기준 실행 결과에서 occupied의 예측 범주를 고르시오.",
+      "choices": [
+        "Empty",
+        "Used"
+      ],
+      "answer": "② Used",
+      "explanation": "기준 실행에서 Used의 예측 확률은 0.9936입니다. 확률이 큰 범주를 선택합니다.",
       "table": [
         [
           "temperature_c",
@@ -320,20 +398,54 @@
           "0.005"
         ]
       ],
-      "number": 14
+      "number": 14,
+      "accepted": [
+        "2",
+        "(2)",
+        "②",
+        "Used",
+        "② Used"
+      ],
+      "referenceLabel": "범주별 예측 확률",
+      "reference": [
+        [
+          "Empty",
+          "0.0064"
+        ],
+        [
+          "Used",
+          "0.9936"
+        ]
+      ]
     },
     {
-      "text": "12번 모델의 드롭아웃만 0.2로 변경해 다시 학습하시오. 테스트 Accuracy를 소수점 넷째 자리까지 쓰고, 12번과 비교해 상승·하락·동일 중 하나를 쓰시오.",
+      "text": "12번 모델의 드롭아웃만 0.2로 변경해 다시 학습하시오. 기준 실행 결과의 테스트 Accuracy를 소수점 넷째 자리까지 쓰시오.",
       "choices": [],
-      "manual": true,
-      "answer": "",
-      "explanation": "두 모델의 저장 설정에서 드롭아웃만 바뀌었는지 대조합니다. 두 테스트 Accuracy를 소수점 넷째 자리까지 반올림한 뒤 비교한 방향이 AIDU 실행 기록과 일치하면 정답입니다.",
-      "number": 15
+      "answer": "0.9869",
+      "explanation": "드롭아웃만 0.2로 변경한 기준 실행의 테스트 Accuracy는 0.9869입니다.",
+      "number": 15,
+      "accepted": [],
+      "numericAnswer": 0.9869,
+      "answerUnit": "",
+      "referenceLabel": "재학습 평가 지표",
+      "reference": [
+        [
+          "학습 Accuracy",
+          "0.9888"
+        ],
+        [
+          "테스트 Loss",
+          "0.0434"
+        ],
+        [
+          "테스트 Accuracy",
+          "0.9869"
+        ]
+      ]
     }
   ],
-  "aiduVerified": false,
   "csv": "../resources/classification/set_07/office_occupancy_basic_07.csv"
 }</script>
-  <script src="../assets/set04-quiz.js?v=9" defer></script>
+  <script src="../assets/set04-quiz.js?v=10" defer></script>
 </body>
 </html>
