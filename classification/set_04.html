@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>분류 SET 04 · [숙박] 호텔 예약 취소 예측</title>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+  <link rel="stylesheet" href="../assets/set04-quiz.css?v=10">
+</head>
+<body>
+  <main class="app">
+    <aside class="rail">
+      <a class="home-link" href="../index.html#original-classification">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v9a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1v-9"/></svg>
+        <span>홈으로</span>
+      </a>
+      <div class="brand">
+        <p class="eyebrow">INTERACTIVE QUIZ</p>
+        <h1 id="sideTitle"></h1>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-label"><span id="positionLabel">개요</span><span id="scoreLabel">0 / 0</span></div>
+        <div class="bar" aria-hidden="true"><span id="progressBar"></span></div>
+      </div>
+      <div class="nav" id="questionNav" aria-label="문항 이동"></div>
+    </aside>
+    <section class="content">
+      <article class="sheet">
+        <div class="topline"><span id="sheetMeta"></span><span id="stateMeta">개요</span></div>
+        <div class="page" id="page"></div>
+      </article>
+    </section>
+  </main>
+  <script id="quiz-data" type="application/json">{
+  "title": "분류 SET 04 · [숙박] 호텔 예약 취소 예측",
+  "overview": "주제  [숙박] 호텔 예약 취소 예측\n배경  호텔 예약관리팀은 접수된 예약에 맞춰 객실을 확보해 둡니다. 체크인 직전에 예약이 취소되면 객실을 다시 판매할 시간이 부족해 빈 객실이 생길 수 있습니다. 예약관리팀은 취소 가능성이 높은 예약을 미리 파악해 체크인 전에 예약 확인 안내를 우선 보낼 대상을 정하려고 합니다.\n과제명  체크인까지 남은 일수, 예약 경로, 보증금 유형, 이전 예약 취소 건수 등 접수 시점에 알 수 있는 정보를 바탕으로 새 예약의 취소 여부를 예측하는 AI 모델을 만드세요.",
+  "practice": "별도의 조건이 없으면 전체 행을 사용하세요.",
+  "csv": "../resources/set_04/hotel_bookings_basic_04.csv",
+  "columns": [
+    [
+      "hotel",
+      "호텔 유형 (City Hotel, Resort Hotel)"
+    ],
+    [
+      "is_canceled",
+      "예약 취소 여부 (Canceled, Not_Canceled)"
+    ],
+    [
+      "lead_time",
+      "예약일부터 체크인 예정일까지의 일수"
+    ],
+    [
+      "stays_in_weekend_nights",
+      "주말 숙박 예정 일수"
+    ],
+    [
+      "stays_in_week_nights",
+      "주중 숙박 예정 일수"
+    ],
+    [
+      "adults",
+      "성인 투숙객 수"
+    ],
+    [
+      "country_code",
+      "고객 국가 코드. 빈칸은 결측치"
+    ],
+    [
+      "market_segment",
+      "예약 경로 유형. Online TA는 온라인 여행사"
+    ],
+    [
+      "deposit_type",
+      "보증금 유형 (No Deposit, Non Refund, Refundable)"
+    ],
+    [
+      "previous_cancellations",
+      "고객의 이전 예약 취소 건수"
+    ],
+    [
+      "total_of_special_requests",
+      "객실 선호 등 특별 요청 건수"
+    ]
+  ],
+  "adaptation": "12,000행 무작위 추출, 실습 컬럼 선택, 목표값 표기와 국가 코드 컬럼명 변경",
+  "sourceName": "Hotel booking demand datasets",
+  "sourceCredit": "Nuno Antonio, Ana de Almeida, Luís Nunes (2019) · © 2018 The Authors",
+  "sourceUrl": "https://doi.org/10.1016/j.dib.2018.11.126",
+  "upstream": {
+    "name": "TidyTuesday 통합 CSV",
+    "url": "https://github.com/rfordatascience/tidytuesday/blob/main/data/2020/2020-02-11/readme.md",
+    "changes": "리조트·시티 호텔 자료 통합 및 컬럼명 정리"
+  },
+  "questions": [
+    {
+      "number": 1,
+      "text": "이 과제에 알맞은 머신러닝 모형을 고르시오.",
+      "choices": [
+        "회귀모형",
+        "분류모형",
+        "군집모형",
+        "시계열모형"
+      ]
+    },
+    {
+      "number": 2,
+      "text": "예약 취소 여부를 예측할 때 사용할 종속변수를 고르시오.",
+      "choices": [
+        "previous_cancellations",
+        "lead_time",
+        "hotel",
+        "is_canceled"
+      ]
+    },
+    {
+      "number": 3,
+      "text": "country_code의 결측치 개수를 쓰시오.",
+      "choices": []
+    },
+    {
+      "number": 4,
+      "text": "lead_time의 중앙값을 쓰시오.",
+      "choices": []
+    },
+    {
+      "number": 5,
+      "text": "아래 보기 중 lead_time과 피어슨 양의 상관관계가 가장 큰 변수를 고르시오.",
+      "choices": [
+        "adults",
+        "stays_in_week_nights",
+        "previous_cancellations",
+        "stays_in_weekend_nights"
+      ]
+    },
+    {
+      "number": 6,
+      "text": "City Hotel의 예약 중 취소된 예약은 몇 건인지 쓰시오.",
+      "choices": []
+    },
+    {
+      "number": 7,
+      "text": "취소 여부별로 lead_time을 시각화하고, Canceled 그룹의 중앙값을 쓰시오.",
+      "choices": []
+    },
+    {
+      "number": 8,
+      "text": "아래 보기 중 예약 건수가 가장 많은 주말 숙박 일수를 고르시오.",
+      "choices": [
+        "0일",
+        "1일",
+        "2일",
+        "3일"
+      ]
+    },
+    {
+      "number": 9,
+      "text": "예약 경로가 Online TA이고 보증금 유형이 No Deposit인 예약은 몇 건인지 쓰시오.",
+      "choices": []
+    },
+    {
+      "number": 10,
+      "text": "country_code의 결측치를 최빈값으로 대체하고 가공 데이터를 저장하시오. 변환된 컬럼에서 최빈값에 해당하는 예약 건수를 쓰시오.",
+      "choices": []
+    },
+    {
+      "number": 11,
+      "text": "세 머신러닝 모델을 학습하시오. 교차검증 결과에서 평균 Accuracy가 가장 높은 모델을 고르시오.\n\n모델: Logistic Regression, Decision Tree, Random Forest\n학습 데이터 비율: 70% · 교차 검증: stratifiedkfold 10\n그 외 설정은 기본값을 사용하시오.",
+      "choices": [
+        "Logistic Regression",
+        "Decision Tree",
+        "Random Forest"
+      ],
+      "table": [
+        [
+          "작업 데이터",
+          "10번에서 가공해 저장한 데이터"
+        ],
+        [
+          "Output",
+          "과제의 종속변수"
+        ],
+        [
+          "Input",
+          "10번에서 변환한 컬럼의 원본을 제외한 모든 독립변수"
+        ]
+      ]
+    },
+    {
+      "number": 12,
+      "text": "다음 설정으로 딥러닝 모델을 학습하고 저장하시오. 학습 결과의 테스트 Accuracy를 소수점 넷째 자리까지 쓰시오.\n\n출력 활성함수: softmax · FC 활성함수: relu\nFC 레이어 수: 1 · 크기: 256 · 드롭아웃: 0\nEpochs: 20 · Batch Size: 256\n범주형 입력의 인코더: sparse\n그 외 설정은 기본값을 사용하시오.",
+      "choices": [],
+      "table": [
+        [
+          "작업 데이터",
+          "10번에서 가공해 저장한 데이터"
+        ],
+        [
+          "Output",
+          "과제의 종속변수"
+        ],
+        [
+          "Input",
+          "10번에서 변환한 컬럼의 원본을 제외한 모든 독립변수"
+        ]
+      ]
+    },
+    {
+      "number": 13,
+      "text": "12번에서 저장한 모델에서 예약 취소(Canceled) 예측에 영향을 주는 상위 3개 변수에 포함되지 않는 것을 고르시오.",
+      "choices": [
+        "country_code_IM",
+        "adults",
+        "deposit_type",
+        "previous_cancellations"
+      ]
+    },
+    {
+      "number": 14,
+      "text": "12번에서 저장한 모델과 아래 입력값으로 시뮬레이션하시오. is_canceled의 예측 범주를 고르시오.",
+      "choices": [
+        "Not_Canceled",
+        "Canceled"
+      ],
+      "table": [
+        [
+          "hotel",
+          "City Hotel"
+        ],
+        [
+          "lead_time",
+          "180"
+        ],
+        [
+          "stays_in_weekend_nights",
+          "2"
+        ],
+        [
+          "stays_in_week_nights",
+          "3"
+        ],
+        [
+          "adults",
+          "2"
+        ],
+        [
+          "country_code_IM",
+          "PRT"
+        ],
+        [
+          "market_segment",
+          "Online TA"
+        ],
+        [
+          "deposit_type",
+          "Non Refund"
+        ],
+        [
+          "previous_cancellations",
+          "1"
+        ],
+        [
+          "total_of_special_requests",
+          "0"
+        ]
+      ]
+    },
+    {
+      "number": 15,
+      "text": "12번 모델의 드롭아웃만 0.2로 변경해 다시 학습하시오. 학습 결과의 테스트 Accuracy를 소수점 넷째 자리까지 쓰시오.",
+      "choices": []
+    }
+  ],
+  "answerKey": "../assets/grading/classification_1.json"
+}</script>
+  <script src="../assets/set04-quiz.js?v=11" defer></script>
+</body>
+</html>

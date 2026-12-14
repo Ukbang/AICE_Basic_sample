@@ -41,27 +41,34 @@
     h1 { margin: 0; font-weight: 800; font-size: clamp(1.3rem, 2.4vw, 1.7rem); line-height: 1.28; letter-spacing: -0.01em; }
 
     .side-nav { display: flex; flex-direction: column; gap: 8px; }
-    .side-nav button {
+    .side-nav summary {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      width: 100%; height: 46px; padding: 0 16px;
+      min-height: 46px; padding: 8px 14px;
       border: 1px solid var(--line); background: #fff; border-radius: var(--radius-sm);
-      color: var(--muted); cursor: pointer; font: inherit; font-weight: 700;
-      text-align: left; transition: all 140ms ease;
+      cursor: pointer; font-weight: 800; list-style: none;
     }
-    .side-nav button:hover { border-color: var(--navy); color: var(--navy); }
-    .side-nav button.active { border-color: var(--navy); color: #fff; background: var(--navy); }
-    .side-nav button .count {
-      display: inline-block; padding: 1px 8px; border-radius: 999px;
-      font-size: 0.72rem; font-weight: 800;
-      border: 1px solid var(--line); color: var(--muted); background: var(--surface);
+    .side-nav summary::-webkit-details-marker { display: none; }
+    .side-nav summary::after {
+      content: ""; width: 7px; height: 7px; margin: -4px 2px 0 0; flex: none;
+      border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg);
     }
-    .side-nav button.active .count { border-color: rgba(255,255,255,0.4); color: #fff; background: rgba(255,255,255,0.16); }
+    .side-nav details[open] summary::after { margin-top: 4px; transform: rotate(225deg); }
+    .side-nav summary:hover, .side-nav details:has([aria-current]) summary {
+      border-color: var(--navy); color: var(--navy-deep);
+    }
+    .nav-links { display: grid; gap: 4px; padding: 6px 0 6px 12px; }
+    .nav-links a {
+      display: block; padding: 8px 14px; border-radius: var(--radius-sm);
+      color: var(--muted); text-decoration: none; font-weight: 700;
+    }
+    .nav-links a:hover { color: var(--navy-deep); background: var(--navy-soft); }
+    .nav-links a[aria-current] { color: #fff; background: var(--navy); }
+    :is(a, summary):focus-visible { outline: 2px solid var(--navy-deep); outline-offset: 3px; }
 
-    .content { padding: 42px clamp(20px, 5vw, 74px) 64px; }
-    main { max-width: 1100px; }
+    .content { width: 100%; max-width: 1248px; padding: 42px clamp(20px, 5vw, 74px) 64px; }
 
     .track { margin-bottom: 58px; }
-    .track:last-child { margin-bottom: 0; }
+    .track:last-of-type { margin-bottom: 0; }
     .track-head {
       display: flex; align-items: center; gap: 12px;
       margin-bottom: 22px; padding-bottom: 14px; border-bottom: 1px solid var(--line);
@@ -70,8 +77,9 @@
     .track[data-track="classification"] .tag { background: var(--navy); }
     .track[data-track="regression"] .tag { background: var(--navy-deep); }
     .track-head h2 { margin: 0; font-size: clamp(1.3rem, 2.6vw, 1.7rem); }
+    .track-note { margin: -8px 0 18px; color: var(--muted); font-size: 0.9rem; }
 
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 18px; }
 
     .card {
       position: relative;
@@ -122,92 +130,155 @@
       .app { display: block; }
       .rail { position: static; height: auto; padding: 18px; border-right: 0; border-bottom: 1px solid var(--line); }
       .brand { margin-bottom: 12px; padding-bottom: 14px; }
-      .side-nav { flex-direction: row; flex-wrap: wrap; }
-      .side-nav button { width: auto; flex: 1 1 auto; }
+      .side-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
       .content { padding: 18px 12px 40px; }
     }
   </style>
 </head>
 <body>
-  <main class="app">
+  <div class="app">
     <aside class="rail">
       <div class="brand">
         <h1>AICE Basic 연습문제 모음</h1>
       </div>
-      <nav class="side-nav" id="tabbar">
-        <button type="button" data-filter="all" class="active">전체 <span class="count">6</span></button>
-        <button type="button" data-filter="classification">분류 <span class="count">3</span></button>
-        <button type="button" data-filter="regression">회귀 <span class="count">3</span></button>
+      <nav class="side-nav" aria-label="문제 목록">
+        <details open>
+          <summary>샘플 문항</summary>
+          <div class="nav-links">
+            <a href="#sample-classification">분류</a>
+            <a href="#sample-regression">회귀</a>
+          </div>
+        </details>
+        <details>
+          <summary>자체 제작 문제</summary>
+          <div class="nav-links">
+            <a href="#original-classification">분류</a>
+            <a href="#original-regression">회귀</a>
+          </div>
+        </details>
       </nav>
     </aside>
-    <section class="content">
-      <main>
-        <section class="track" data-track="classification" id="classification">
-          <div class="track-head"><span class="tag"></span><h2>분류 모형</h2></div>
-          <div class="grid">
-            <a class="card" href="classification/classification_1.html">
-              <div class="card-top"><span class="card-num">SET 01 · 자체 제작 연습문제</span><span class="card-badge">분류</span></div>
-              <h3>[문제 분류#1]<br>호텔 예약 취소 예측</h3>
-              <p class="domain">숙박 · 예약 취소 분류</p>
-              <div class="card-meta"><span>15문항</span><span class="go">시작하기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-            </a>
-            <a class="card" href="classification/classification_2.html">
-              <div class="card-top"><span class="card-num">SET 02 · 자체 제작 연습문제</span><span class="card-badge">분류</span></div>
-              <h3>[문제 분류#2]<br>정기예금 가입 여부 예측</h3>
-              <p class="domain">금융 · 고객의 정기예금 가입 여부</p>
-              <div class="card-meta"><span>15문항</span><span class="go">시작하기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-            </a>
-            <a class="card" href="classification/classification_3.html">
-              <div class="card-top"><span class="card-num">SET 03 · 자체 제작 연습문제</span><span class="card-badge">분류</span></div>
-              <h3>[문제 분류#3]<br>센서를 활용한 사무실 사용 여부 분류</h3>
-              <p class="domain">시설 운영 · 센서로 사무실이 사용 중인지 분류</p>
-              <div class="card-meta"><span>15문항</span><span class="go">시작하기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-            </a>
-          </div>
-        </section>
 
-        <section class="track" data-track="regression" id="regression">
-          <div class="track-head"><span class="tag"></span><h2>회귀 모형</h2></div>
-          <div class="grid">
-            <a class="card" href="regression/regression_1.html">
-              <div class="card-top"><span class="card-num">SET 01 · 자체 제작 연습문제</span><span class="card-badge">회귀</span></div>
-              <h3>[문제 회귀#1]<br>서울 따릉이 대여량 예측</h3>
-              <p class="domain">교통 · 시간당 대여 건수 예측</p>
-              <div class="card-meta"><span>15문항</span><span class="go">시작하기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-            </a>
-            <a class="card" href="regression/regression_2.html">
-              <div class="card-top"><span class="card-num">SET 02 · 자체 제작 연습문제</span><span class="card-badge">회귀</span></div>
-              <h3>[문제 회귀#2]<br>콘크리트 압축강도 예측</h3>
-              <p class="domain">건설 자재 · 배합과 재령별 압축강도</p>
-              <div class="card-meta"><span>15문항</span><span class="go">시작하기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-            </a>
-            <a class="card" href="regression/regression_3.html">
-              <div class="card-top"><span class="card-num">SET 03 · 자체 제작 연습문제</span><span class="card-badge">회귀</span></div>
-              <h3>[문제 회귀#3]<br>발전소 시간별 순발전 출력 예측</h3>
-              <p class="domain">에너지 · 최대 부하 운전 시 순발전 출력</p>
-              <div class="card-meta"><span>15문항</span><span class="go">시작하기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-            </a>
-          </div>
-        </section>
+    <main class="content">
+      <section class="track" data-track="classification" id="sample-classification" aria-labelledby="sample-classification-title">
+        <div class="track-head"><span class="tag"></span><h2 id="sample-classification-title">샘플 문항 · 분류</h2></div>
+        <p class="track-note">SET 번호는 기존 연습 사이트 기준입니다. AICE 공식 목록에서 Basic → AICE Basic 분류 #1을 선택하세요.</p>
+        <div class="grid">
+          <a class="card" href="https://aice.study/certi/practice" target="_blank" rel="noopener">
+            <div class="card-top"><span class="card-num">SET 01</span></div>
+            <h3>고객별 콘텐츠 취향 예측</h3>
+            <div class="card-meta"><span>12문항</span><span class="go">AICE에서 보기 <span aria-hidden="true">↗</span></span></div>
+          </a>
+          <a class="card" href="https://aice.study/certi/practice" target="_blank" rel="noopener">
+            <div class="card-top"><span class="card-num">SET 02</span></div>
+            <h3>고객별 콘텐츠 취향 예측</h3>
+            <div class="card-meta"><span>15문항</span><span class="go">AICE에서 보기 <span aria-hidden="true">↗</span></span></div>
+          </a>
+          <a class="card" href="https://aice.study/certi/practice" target="_blank" rel="noopener">
+            <div class="card-top"><span class="card-num">SET 03</span></div>
+            <h3>고객별 콘텐츠 취향 예측</h3>
+            <div class="card-meta"><span>15문항</span><span class="go">AICE에서 보기 <span aria-hidden="true">↗</span></span></div>
+          </a>
+        </div>
+      </section>
 
-        <footer>AICE Basic 연습문제 모음 · 학습용</footer>
-      </main>
-    </section>
-  </main>
+      <section class="track" data-track="regression" id="sample-regression" aria-labelledby="sample-regression-title">
+        <div class="track-head"><span class="tag"></span><h2 id="sample-regression-title">샘플 문항 · 회귀</h2></div>
+        <p class="track-note">SET 번호는 기존 연습 사이트 기준입니다. AICE 공식 목록에서 Basic → AICE Basic 회귀를 선택하세요.</p>
+        <div class="grid">
+          <a class="card" href="https://aice.study/certi/practice" target="_blank" rel="noopener">
+            <div class="card-top"><span class="card-num">SET 01</span></div>
+            <h3>통신 이용 요금 예측</h3>
+            <div class="card-meta"><span>11문항</span><span class="go">AICE에서 보기 <span aria-hidden="true">↗</span></span></div>
+          </a>
+          <a class="card" href="https://aice.study/certi/practice" target="_blank" rel="noopener">
+            <div class="card-top"><span class="card-num">SET 02</span></div>
+            <h3>통신 이용 요금 예측</h3>
+            <div class="card-meta"><span>15문항</span><span class="go">AICE에서 보기 <span aria-hidden="true">↗</span></span></div>
+          </a>
+          <a class="card" href="https://aice.study/certi/practice" target="_blank" rel="noopener">
+            <div class="card-top"><span class="card-num">SET 03</span></div>
+            <h3>통신 이용 요금 예측</h3>
+            <div class="card-meta"><span>15문항</span><span class="go">AICE에서 보기 <span aria-hidden="true">↗</span></span></div>
+          </a>
+        </div>
+      </section>
+
+      <section class="track" data-track="classification" id="original-classification" aria-labelledby="original-classification-title">
+        <div class="track-head"><span class="tag"></span><h2 id="original-classification-title">자체 제작 문제 · 분류</h2></div>
+        <div class="grid">
+          <a class="card" href="classification/set_04.html">
+            <div class="card-top"><span class="card-num">SET 04</span><span class="card-badge">분류</span></div>
+            <h3>호텔 예약 취소 예측</h3>
+            <p class="domain">숙박 · 예약 취소 분류</p>
+            <div class="card-meta"><span>15문항</span><span class="go">시작하기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+          </a>
+          <a class="card" href="classification/set_05.html">
+            <div class="card-top"><span class="card-num">SET 05</span><span class="card-badge">분류</span></div>
+            <h3>정기예금 가입 여부 예측</h3>
+            <p class="domain">금융 · 고객의 정기예금 가입 여부</p>
+            <div class="card-meta"><span>15문항</span><span class="go">시작하기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+          </a>
+          <a class="card" href="classification/set_06.html">
+            <div class="card-top"><span class="card-num">SET 06</span><span class="card-badge">분류</span></div>
+            <h3>센서를 활용한 사무실 사용 여부 분류</h3>
+            <p class="domain">시설 운영 · 센서로 사무실이 사용 중인지 분류</p>
+            <div class="card-meta"><span>15문항</span><span class="go">시작하기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+          </a>
+        </div>
+      </section>
+
+      <section class="track" data-track="regression" id="original-regression" aria-labelledby="original-regression-title">
+        <div class="track-head"><span class="tag"></span><h2 id="original-regression-title">자체 제작 문제 · 회귀</h2></div>
+        <div class="grid">
+          <a class="card" href="regression/set_04.html">
+            <div class="card-top"><span class="card-num">SET 04</span><span class="card-badge">회귀</span></div>
+            <h3>서울 따릉이 대여량 예측</h3>
+            <p class="domain">교통 · 시간당 대여 건수 예측</p>
+            <div class="card-meta"><span>15문항</span><span class="go">시작하기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+          </a>
+          <a class="card" href="regression/set_05.html">
+            <div class="card-top"><span class="card-num">SET 05</span><span class="card-badge">회귀</span></div>
+            <h3>콘크리트 압축강도 예측</h3>
+            <p class="domain">건설 자재 · 배합과 재령별 압축강도</p>
+            <div class="card-meta"><span>15문항</span><span class="go">시작하기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+          </a>
+          <a class="card" href="regression/set_06.html">
+            <div class="card-top"><span class="card-num">SET 06</span><span class="card-badge">회귀</span></div>
+            <h3>발전소 시간별 순발전 출력 예측</h3>
+            <p class="domain">에너지 · 최대 부하 운전 시 순발전 출력</p>
+            <div class="card-meta"><span>15문항</span><span class="go">시작하기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+          </a>
+        </div>
+      </section>
+
+      <footer>AICE Basic 연습문제 모음 · 학습용</footer>
+    </main>
+  </div>
 
   <script>
-    const buttons = document.querySelectorAll('#tabbar button');
+    const links = Array.from(document.querySelectorAll('.nav-links a'));
     const tracks = document.querySelectorAll('.track');
-    buttons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        buttons.forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        const filter = btn.dataset.filter;
-        tracks.forEach((track) => {
-          track.style.display = (filter === 'all' || track.dataset.track === filter) ? '' : 'none';
-        });
-      });
-    });
+    const legacyHashes = { '#classification': '#original-classification', '#regression': '#original-regression' };
+
+    function selectTrack() {
+      const hash = legacyHashes[location.hash] ?? location.hash;
+      const activeLink = links.find((link) => link.hash === hash) ?? links[0];
+      for (const link of links) {
+        if (link === activeLink) {
+          link.setAttribute('aria-current', 'location');
+        } else {
+          link.removeAttribute('aria-current');
+        }
+      }
+      for (const track of tracks) {
+        track.hidden = '#' + track.id !== activeLink.hash;
+      }
+      activeLink.closest('details').open = true;
+    }
+
+    window.addEventListener('hashchange', selectTrack);
+    selectTrack();
   </script>
 </body>
 </html>
