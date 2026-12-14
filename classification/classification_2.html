@@ -3,11 +3,236 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="refresh" content="0;url=set_05.html">
-  <link rel="canonical" href="set_05.html">
-  <title>분류 SET 05 · [금융] 정기예금 가입 여부 예측</title>
+  <title>[문제 분류#2] [금융] 정기예금 가입 여부 예측</title>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+  <link rel="stylesheet" href="../assets/set04-quiz.css?v=10">
 </head>
 <body>
-  <p><a href="set_05.html">분류 SET 05 · [금융] 정기예금 가입 여부 예측으로 이동</a></p>
+  <main class="app">
+    <aside class="rail">
+      <a class="home-link" href="../index.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v9a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1v-9"/></svg>
+        <span>홈으로</span>
+      </a>
+      <div class="brand">
+        <p class="eyebrow">INTERACTIVE QUIZ</p>
+        <h1 id="sideTitle"></h1>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-label"><span id="positionLabel">개요</span><span id="scoreLabel">0 / 0</span></div>
+        <div class="bar" aria-hidden="true"><span id="progressBar"></span></div>
+      </div>
+      <div class="nav" id="questionNav" aria-label="문항 이동"></div>
+    </aside>
+    <section class="content">
+      <article class="sheet">
+        <div class="topline"><span id="sheetMeta"></span><span id="stateMeta">개요</span></div>
+        <div class="page" id="page"></div>
+      </article>
+    </section>
+  </main>
+  <script id="quiz-data" type="application/json">{
+  "title": "[문제 분류#2] [금융] 정기예금 가입 여부 예측",
+  "overview": "주제  [금융] 정기예금 가입 여부 예측\n배경  은행 마케팅팀은 전화로 정기예금 상품을 안내합니다. 상담 인력이 하루에 연락할 수 있는 고객은 한정되어 있어, 연락 순서에 따라 상품에 관심 있는 고객을 놓칠 수 있습니다. 마케팅팀은 과거 상담 결과를 활용해 신규 안내를 시작하기 전에 가입 가능성이 상대적으로 높은 고객을 가려내고, 안내 순서를 정하려고 합니다.\n과제명  고객의 직업, 학력, 계좌 잔액, 대출 보유 여부와 이전 캠페인 접촉 이력을 이용해 이번 캠페인에서 정기예금에 가입할지 예측하는 AI 모델을 만드시오.",
+  "practice": "별도의 조건이 없으면 전체 행을 사용하세요.",
+  "columns": [
+    [
+      "job",
+      "직업 분류. 빈칸은 결측치"
+    ],
+    [
+      "education",
+      "학력 분류. unknown은 미상"
+    ],
+    [
+      "balance_eur",
+      "평균 연간 계좌 잔액(유로)"
+    ],
+    [
+      "housing_loan",
+      "주택대출 보유 여부(yes, no)"
+    ],
+    [
+      "personal_loan",
+      "개인대출 보유 여부(yes, no)"
+    ],
+    [
+      "prior_contacts",
+      "이번 캠페인 전 접촉 횟수"
+    ],
+    [
+      "prior_outcome",
+      "이전 캠페인 결과. unknown은 미상"
+    ],
+    [
+      "subscribed",
+      "이번 캠페인 정기예금 가입 여부(yes, no)"
+    ]
+  ],
+  "sourceUrl": "https://doi.org/10.24432/C5K306",
+  "sourceName": "Bank Marketing",
+  "sourceCredit": "S. Moro, P. Rita, P. Cortez (2014) · UCI Machine Learning Repository",
+  "adaptation": "bank.csv의 4,521행 사용, 연락 전 확인 가능한 열 위주로 8열 선택, 컬럼명 일부 변경, job의 unknown을 결측치로 표시, UTF-8 쉼표 구분 CSV로 저장",
+  "questions": [
+    {
+      "text": "이 과제에 알맞은 머신러닝 모형을 고르시오.",
+      "choices": [
+        "군집모형",
+        "분류모형",
+        "시계열모형",
+        "회귀모형"
+      ],
+      "number": 1
+    },
+    {
+      "text": "이 과제에서 예측 대상으로 지정할 종속변수를 고르시오.",
+      "choices": [
+        "balance_eur",
+        "prior_outcome",
+        "subscribed",
+        "housing_loan"
+      ],
+      "number": 2
+    },
+    {
+      "text": "job의 결측치 개수를 쓰시오.",
+      "choices": [],
+      "number": 3
+    },
+    {
+      "text": "balance_eur의 중앙값을 쓰시오.",
+      "choices": [],
+      "number": 4
+    },
+    {
+      "text": "주택대출이 없고 정기예금에 가입한 관측의 개수를 쓰시오.",
+      "choices": [],
+      "number": 5
+    },
+    {
+      "text": "정기예금 가입 여부별로 balance_eur를 시각화하고, 가입 그룹의 잔액 중앙값을 쓰시오.",
+      "choices": [],
+      "number": 6
+    },
+    {
+      "text": "정기예금에 가입했고 이전 캠페인 접촉 횟수가 0회인 관측의 개수를 쓰시오.",
+      "choices": [],
+      "number": 7
+    },
+    {
+      "text": "직업별 정기예금 가입 현황을 시각화하고, 아래 직업 중 가입 관측이 가장 많은 직업을 고르시오.",
+      "choices": [
+        "admin.",
+        "technician",
+        "blue-collar",
+        "management"
+      ],
+      "number": 8
+    },
+    {
+      "text": "정기예금 가입 관측 중 잔액이 1,000유로 이상 2,000유로 미만인 관측의 개수를 쓰시오.",
+      "choices": [],
+      "number": 9
+    },
+    {
+      "text": "job의 결측치를 최빈값으로 대체하고 가공 데이터를 저장하시오. 변환된 컬럼에서 최빈값에 해당하는 관측의 개수를 쓰시오.",
+      "choices": [],
+      "number": 10
+    },
+    {
+      "text": "세 머신러닝 모델을 학습하시오. 교차검증 결과에서 평균 Accuracy가 가장 높은 모델을 고르시오.\n\n모델: Logistic Regression, Decision Tree, Random Forest\n학습 데이터 비율: 70% · 교차 검증: stratifiedkfold 10\n그 외 설정은 기본값을 사용하시오.",
+      "choices": [
+        "Logistic Regression",
+        "Decision Tree",
+        "Random Forest"
+      ],
+      "table": [
+        [
+          "작업 데이터",
+          "10번에서 가공해 저장한 데이터"
+        ],
+        [
+          "Output",
+          "과제의 종속변수"
+        ],
+        [
+          "Input",
+          "10번에서 변환한 컬럼의 원본을 제외한 모든 독립변수"
+        ]
+      ],
+      "number": 11
+    },
+    {
+      "text": "다음 설정으로 딥러닝 모델을 학습하고 저장하시오. 학습 결과의 테스트 Accuracy를 소수점 넷째 자리까지 쓰시오.\n\n출력 활성함수: softmax · FC 활성함수: relu\nFC 레이어 수: 1 · 크기: 128 · 드롭아웃: 0\nEpochs: 20 · Batch Size: 64\n범주형 입력의 인코더: sparse\n그 외 설정은 기본값을 사용하시오.",
+      "choices": [],
+      "table": [
+        [
+          "작업 데이터",
+          "10번에서 가공해 저장한 데이터"
+        ],
+        [
+          "Output",
+          "과제의 종속변수"
+        ],
+        [
+          "Input",
+          "10번에서 변환한 컬럼의 원본을 제외한 모든 독립변수"
+        ]
+      ],
+      "number": 12
+    },
+    {
+      "text": "12번에서 저장한 모델의 변수 중요도를 확인하시오. 예측에 가장 큰 영향을 준 입력 변수의 컬럼명을 쓰시오.",
+      "choices": [],
+      "number": 13
+    },
+    {
+      "text": "12번에서 저장한 모델과 아래 입력값으로 시뮬레이션하시오. subscribed의 예측 범주를 고르시오.",
+      "choices": [
+        "no",
+        "yes"
+      ],
+      "table": [
+        [
+          "job_IM",
+          "management"
+        ],
+        [
+          "education",
+          "tertiary"
+        ],
+        [
+          "balance_eur",
+          "1800"
+        ],
+        [
+          "housing_loan",
+          "no"
+        ],
+        [
+          "personal_loan",
+          "no"
+        ],
+        [
+          "prior_contacts",
+          "2"
+        ],
+        [
+          "prior_outcome",
+          "success"
+        ]
+      ],
+      "number": 14
+    },
+    {
+      "text": "12번 모델의 드롭아웃만 0.2로 변경해 다시 학습하시오. 학습 결과의 테스트 Accuracy를 소수점 넷째 자리까지 쓰시오.",
+      "choices": [],
+      "number": 15
+    }
+  ],
+  "csv": "../resources/classification/set_06/bank_deposit_basic_06.csv",
+  "answerKey": "../assets/grading/classification_2.json"
+}</script>
+  <script src="../assets/set04-quiz.js?v=11" defer></script>
 </body>
 </html>

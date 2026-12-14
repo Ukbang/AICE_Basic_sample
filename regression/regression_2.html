@@ -3,11 +3,246 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="refresh" content="0;url=set_05.html">
-  <link rel="canonical" href="set_05.html">
-  <title>회귀 SET 05 · [건설 자재] 콘크리트 압축강도 예측</title>
+  <title>[문제 회귀#2] [건설 자재] 콘크리트 압축강도 예측</title>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+  <link rel="stylesheet" href="../assets/set04-quiz.css?v=10">
 </head>
 <body>
-  <p><a href="set_05.html">회귀 SET 05 · [건설 자재] 콘크리트 압축강도 예측으로 이동</a></p>
+  <main class="app">
+    <aside class="rail">
+      <a class="home-link" href="../index.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v9a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1v-9"/></svg>
+        <span>홈으로</span>
+      </a>
+      <div class="brand">
+        <p class="eyebrow">INTERACTIVE QUIZ</p>
+        <h1 id="sideTitle"></h1>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-label"><span id="positionLabel">개요</span><span id="scoreLabel">0 / 0</span></div>
+        <div class="bar" aria-hidden="true"><span id="progressBar"></span></div>
+      </div>
+      <div class="nav" id="questionNav" aria-label="문항 이동"></div>
+    </aside>
+    <section class="content">
+      <article class="sheet">
+        <div class="topline"><span id="sheetMeta"></span><span id="stateMeta">개요</span></div>
+        <div class="page" id="page"></div>
+      </article>
+    </section>
+  </main>
+  <script id="quiz-data" type="application/json">{
+  "title": "[문제 회귀#2] [건설 자재] 콘크리트 압축강도 예측",
+  "overview": "주제  [건설 자재] 콘크리트 압축강도 예측\n배경  콘크리트 품질시험팀은 새 배합을 검토할 때 시료를 만들고 일정 기간 굳힌 뒤 압축강도 시험을 합니다. 여러 배합을 한꺼번에 검토하면 모든 시료가 목표한 기간만큼 굳기를 기다려야 해, 시험 설비와 일정을 계획하기 어렵습니다. 품질시험팀은 과거 시험 결과로 배합별 강도를 미리 추정해 어떤 배합부터 확인 시험을 할지 정하려고 합니다.\n과제명  시멘트·물·골재 등 재료의 배합량과 시료를 굳힌 기간을 이용해 콘크리트 시료 한 건의 압축강도를 MPa 단위로 예측하는 AI 모델을 만드시오.",
+  "practice": "별도의 조건이 없으면 전체 행을 사용하세요.",
+  "columns": [
+    [
+      "cement_kg",
+      "시멘트 배합량(kg/m³)"
+    ],
+    [
+      "slag_kg",
+      "고로 슬래그 배합량(kg/m³)"
+    ],
+    [
+      "fly_ash_kg",
+      "플라이애시 배합량(kg/m³)"
+    ],
+    [
+      "water_kg",
+      "물 배합량(kg/m³)"
+    ],
+    [
+      "admixture_kg",
+      "고성능 감수제 배합량(kg/m³)"
+    ],
+    [
+      "coarse_kg",
+      "굵은 골재 배합량(kg/m³)"
+    ],
+    [
+      "fine_kg",
+      "잔골재 배합량(kg/m³)"
+    ],
+    [
+      "age_days",
+      "시료를 굳힌 기간인 재령(일)"
+    ],
+    [
+      "strength_mpa",
+      "시험에서 측정한 압축강도(MPa)"
+    ]
+  ],
+  "sourceUrl": "https://doi.org/10.24432/C5PK67",
+  "sourceName": "Concrete Compressive Strength",
+  "sourceCredit": "I-Cheng Yeh (1998) · UCI Machine Learning Repository",
+  "adaptation": "UCI 원본의 관측값을 유지하고 실습용으로 컬럼명을 줄여 UTF-8 CSV로 저장",
+  "questions": [
+    {
+      "text": "이 과제에 알맞은 머신러닝 모형을 고르시오.",
+      "choices": [
+        "분류모형",
+        "군집모형",
+        "회귀모형",
+        "시계열모형"
+      ],
+      "number": 1
+    },
+    {
+      "text": "이 과제에서 예측 대상으로 지정할 종속변수를 고르시오.",
+      "choices": [
+        "age_days",
+        "water_kg",
+        "cement_kg",
+        "strength_mpa"
+      ],
+      "number": 2
+    },
+    {
+      "text": "실습 데이터의 전체 행 수를 쓰시오.",
+      "choices": [],
+      "number": 3
+    },
+    {
+      "text": "age_days의 중앙값을 쓰시오.",
+      "choices": [],
+      "number": 4
+    },
+    {
+      "text": "아래 보기 중 strength_mpa와 피어슨 양의 상관관계가 가장 큰 변수를 고르시오.",
+      "choices": [
+        "cement_kg",
+        "water_kg",
+        "age_days",
+        "coarse_kg"
+      ],
+      "number": 5
+    },
+    {
+      "text": "재령이 28일인 시료의 압축강도 중앙값을 소수점 첫째 자리까지 쓰시오.",
+      "choices": [],
+      "number": 6
+    },
+    {
+      "text": "재령별 시료 수를 시각화하고, 아래 보기 중 시료가 가장 많은 재령을 고르시오.",
+      "choices": [
+        "7일",
+        "14일",
+        "28일",
+        "90일"
+      ],
+      "number": 7
+    },
+    {
+      "text": "water_kg가 200 이상인 시료 중 가장 높은 압축강도를 소수점 첫째 자리까지 쓰시오.",
+      "choices": [],
+      "number": 8
+    },
+    {
+      "text": "압축강도가 40 MPa 이상 50 MPa 미만인 시료의 개수를 쓰시오.",
+      "choices": [],
+      "number": 9
+    },
+    {
+      "text": "water_kg를 Min-Max Scaler로 0~1 범위로 변환하고 가공 데이터를 저장하시오. 변환된 컬럼의 중앙값을 소수점 둘째 자리까지 쓰시오.",
+      "choices": [],
+      "number": 10
+    },
+    {
+      "text": "세 머신러닝 모델을 학습하시오. 교차검증 결과에서 평균 MAE가 가장 낮은 모델을 고르시오.\n\n모델: Linear Regression, Decision Tree Regressor, Random Forest Regressor\n학습 데이터 비율: 70% · 교차 검증: kfold 10\n그 외 설정은 기본값을 사용하시오.",
+      "choices": [
+        "Linear Regression",
+        "Decision Tree Regressor",
+        "Random Forest Regressor"
+      ],
+      "table": [
+        [
+          "작업 데이터",
+          "10번에서 가공해 저장한 데이터"
+        ],
+        [
+          "Output",
+          "과제의 종속변수"
+        ],
+        [
+          "Input",
+          "10번에서 변환한 컬럼의 원본을 제외한 모든 독립변수"
+        ]
+      ],
+      "number": 11
+    },
+    {
+      "text": "다음 설정으로 딥러닝 모델을 학습하고 저장하시오. 학습 결과의 테스트 MSE를 소수점 넷째 자리까지 쓰시오.\n\n출력 활성함수: relu · FC 활성함수: relu\nFC 레이어 수: 1 · 크기: 128 · 드롭아웃: 0\nEpochs: 20 · Batch Size: 64\n그 외 설정은 기본값을 사용하시오.",
+      "choices": [],
+      "table": [
+        [
+          "작업 데이터",
+          "10번에서 가공해 저장한 데이터"
+        ],
+        [
+          "Output",
+          "과제의 종속변수"
+        ],
+        [
+          "Input",
+          "10번에서 변환한 컬럼의 원본을 제외한 모든 독립변수"
+        ]
+      ],
+      "number": 12
+    },
+    {
+      "text": "12번에서 저장한 모델의 변수 중요도를 확인하시오. 예측에 가장 큰 영향을 준 입력 변수의 컬럼명을 쓰시오.",
+      "choices": [],
+      "number": 13
+    },
+    {
+      "text": "12번에서 저장한 모델과 아래 입력값으로 시뮬레이션하시오. strength_mpa의 예측값을 소수점 둘째 자리까지 반올림하여 쓰시오.",
+      "choices": [],
+      "table": [
+        [
+          "cement_kg",
+          "300"
+        ],
+        [
+          "slag_kg",
+          "100"
+        ],
+        [
+          "fly_ash_kg",
+          "0"
+        ],
+        [
+          "water_kg_MS",
+          "0.50"
+        ],
+        [
+          "admixture_kg",
+          "7"
+        ],
+        [
+          "coarse_kg",
+          "950"
+        ],
+        [
+          "fine_kg",
+          "750"
+        ],
+        [
+          "age_days",
+          "28"
+        ]
+      ],
+      "number": 14
+    },
+    {
+      "text": "12번 모델의 드롭아웃만 0.2로 변경해 다시 학습하시오. 학습 결과의 테스트 MSE를 소수점 넷째 자리까지 쓰시오.",
+      "choices": [],
+      "number": 15
+    }
+  ],
+  "csv": "../resources/regression/set_05/concrete_strength_basic_05.csv",
+  "answerKey": "../assets/grading/regression_2.json"
+}</script>
+  <script src="../assets/set04-quiz.js?v=11" defer></script>
 </body>
 </html>
